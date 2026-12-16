@@ -34,7 +34,7 @@ evaluateEffectiveness(outcomeRefs, controlRefs, evaluationContract)
     -> EffectivenessReport
 ```
 
-See the planned illustration `../figures/Fig-013-Pattern-Recognition-Impact-and-Effectiveness.png`.
+See the illustration `../figures/Fig-013-Pattern-Recognition-Impact-and-Effectiveness.png`.
 
 ## 3. Canonical occurrence and temporal contract
 

@@ -7,7 +7,7 @@
 
 ![Triggering-anchor-based VIP framing](../figures/Fig-008-Triggering-Anchor-Based-VIP-Framing.png)
 
-*Figure 8. Candidate localization establishes a triggering-anchor hypothesis; Phase 2 uses that reference to construct a comparable VIP frame. The figure is a planned architecture illustration, not an experimental result.*
+*Figure 8. Candidate localization establishes a triggering-anchor hypothesis; Phase 2 uses that reference to construct a comparable VIP frame. The figure is an architecture illustration, not an experimental result.*
 
 ## Abstract
 

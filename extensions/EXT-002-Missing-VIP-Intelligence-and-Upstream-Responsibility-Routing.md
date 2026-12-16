@@ -267,7 +267,7 @@ Open research includes calibrated multi-hypothesis diagnosis, joint anchor/membe
 - [EX-012](../examples/EX-012-Event-Interference-and-Pattern-Branching-Lab.md): conditional branching.
 - [EX-015](../examples/EX-015-Incremental-Search-and-Method-Learning-Lab.md): dependency-aware reuse.
 - [EX-016](../examples/EX-016-Historical-Market-Replay-and-Out-of-Sample-Lab.md): independent validation.
-- Planned figure: `../figures/Fig-020-Missing-VIP-Types-and-Responsibility-Routing.png`.
+- Figure: `../figures/Fig-020-Missing-VIP-Types-and-Responsibility-Routing.png`.
 
 > Missing evidence is not evidence of absence. Localize the residual, call the responsible intelligence unit, preserve the distinction between observation and inference, and requalify before branching.
 

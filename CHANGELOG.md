@@ -85,9 +85,9 @@ This document records changes to the research architecture, computational contra
 
 ### Added — Research assets
 
-The planned release inventory is 118 files. See [CONTENTS.md](CONTENTS.md) for the authoritative path inventory.
+The release inventory is 118 files. See [CONTENTS.md](CONTENTS.md) for the authoritative path inventory.
 
-| Layer | Planned count | Responsibility |
+| Layer | Count | Responsibility |
 |---|---:|---|
 | Core papers | 20 | MCPMA-001–020: theory and algorithm architecture |
 | Specifications | 14 | SPEC-001–014: computational contracts and interfaces |
@@ -98,7 +98,7 @@ The planned release inventory is 118 files. See [CONTENTS.md](CONTENTS.md) for t
 | Discussions | 5 | English reconstructions of research discussions, not verbatim transcripts |
 | Figures | 22 | Visual explanations; initial drafts subject to qualification |
 | Root and release assets, including implementation/relay entry documents | 17 | Navigation, metadata, license and release packaging |
-| Total | 118 | Planned release inventory |
+| Total | 118 | Release inventory |
 
 The six registries are `PATTERN-REGISTRY.json`, `METHOD-REGISTRY.json`, `PERSPECTIVE-REGISTRY.json`, `CONTROL-PLANE-DEFAULTS.json`, `CANONICAL-EXAMPLE-DATA.json`, and `METRIC-REGISTRY.json`, under `registry/`. Their entries are research contracts or proposed methods unless explicitly supported by stronger evidence.
 

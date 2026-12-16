@@ -6,7 +6,7 @@
 
 ![From pattern recognition to market impact and effectiveness](../figures/Fig-013-Pattern-Recognition-Impact-and-Effectiveness.png)
 
-*Figure 13 (planned). Recognition, outcome measurement, and effectiveness validation are distinct computational responsibilities.*
+*Figure 13. Recognition, outcome measurement, and effectiveness validation are distinct computational responsibilities.*
 
 ## Abstract
 
@@ -217,7 +217,7 @@ Market Impact Measurement turns a qualified occurrence into a reusable, evidence
 
 The proposed layer creates an engineering bridge from the three-phase matching pipeline to independent market validation, conditional pattern branching and growing research intelligence. Its contribution is a measurement contract and research architecture; empirical performance remains open.
 
-Related repository assets (planned relative paths):
+Related repository assets:
 
 - [MCPMA-002 — Research objects and objectives](MCPMA-002-Market-Curve-Patterns-Occurrences-and-Research-Objectives.md)
 - [MCPMA-009 — Structural similarity scoring](MCPMA-009-Pairwise-Comparison-and-Structural-Similarity-Scoring-Trees.md)

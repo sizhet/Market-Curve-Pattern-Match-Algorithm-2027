@@ -95,7 +95,7 @@ Missing VIP evidence is treated as a diagnostic problem. Observation missing, re
 
 ## 7. Research package
 
-The planned release inventory contains 118 assets, including the locally supplied LICENSE:
+The release inventory contains 118 assets, including the locally supplied LICENSE:
 
 | Layer | Count | Responsibility |
 |---|---:|---|
@@ -108,7 +108,7 @@ The planned release inventory contains 118 assets, including the locally supplie
 | Discussions | 5 | Reconstructed research discussions and intellectual lineage |
 | Figures | 22 | Research visualization |
 | Root and release assets, including implementation and relay entry points | 17 | Navigation, metadata and publication |
-| **Total** | **118** | Planned integrated inventory |
+| **Total** | **118** | Integrated inventory |
 
 The [figure index](FIGURE-INDEX.md) documents illustration responsibilities and pre-release review items. The [glossary](GLOSSARY.md) establishes project-specific semantic definitions. The [changelog](CHANGELOG.md) records the initial research baseline and pending corrections.
 

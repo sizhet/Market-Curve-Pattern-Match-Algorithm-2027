@@ -178,7 +178,7 @@ See [EXT-008](extensions/EXT-008-From-Known-Pattern-Search-to-Endogenous-Pattern
 
 ## 12. Repository map
 
-| Directory | Planned release contents |
+| Directory | Release contents |
 |---|---|
 | `papers/` | 20 core research papers |
 | `specs/` | 14 engineering specifications |

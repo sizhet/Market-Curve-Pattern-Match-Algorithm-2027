@@ -235,5 +235,3 @@ The central design principle is: **reuse what remains qualified, recompute what 
 - [SPEC-014 — Control plane and method versioning](../specs/SPEC-014-Control-Plane-Settings-and-Method-Versioning.md)
 - [EX-015 — Incremental search lab](../examples/EX-015-Incremental-Search-and-Method-Learning-Lab.md)
 - [Benchmark design](../research/BENCHMARK-DESIGN-AND-METRICS.md)
-
-Links identify planned repository assets; their presence and integration should be checked before release.

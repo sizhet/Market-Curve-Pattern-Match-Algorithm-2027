@@ -6,7 +6,7 @@
 
 ![Pattern recognition, impact and effectiveness](../figures/Fig-013-Pattern-Recognition-Impact-and-Effectiveness.png)
 
-*Figure 13 (planned). Recognition, impact measurement and effectiveness validation are separate responsibilities.*
+*Figure 13. Recognition, impact measurement and effectiveness validation are separate responsibilities.*
 
 ## Abstract
 
@@ -201,7 +201,7 @@ Start with one instrument, one frozen pattern, one horizon and a simple baseline
 
 Pattern effectiveness is a conditional, evidence-bearing research claim rather than an intrinsic property of a curve shape. A mature market research system must distinguish recognition fidelity, predictive information and executable economic value. It must also learn from failures without allowing its learning process to contaminate independent evaluation. This is the bridge from a mathematically specified matching algorithm to a growing, auditable market research system.
 
-Related repository assets (planned relative paths):
+Related repository assets:
 
 - [MCPMA-010 — Three-phase integration](MCPMA-010-Three-Phase-Integration-and-Computational-Economics.md)
 - [MCPMA-011 — Market impact measurement](MCPMA-011-From-Pattern-Occurrences-to-Market-Impact-Measurement.md)

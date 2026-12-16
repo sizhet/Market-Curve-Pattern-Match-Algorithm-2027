@@ -16,8 +16,6 @@ These outputs can become inputs to another intelligence unit. A discovery unit a
 
 ![From pattern search to growing method intelligence](../figures/Fig-021-From-Pattern-Search-to-Growing-Method-Intelligence.png)
 
-The figure is a planned companion asset in the release structure.
-
 ## 2. Two coupled learning loops
 
 **Pattern learning** changes the objects being recognized: prototypes, membership, anchors, permissible variations, contextual conditions and family relationships.
@@ -220,7 +218,5 @@ Open research includes discovery under general unalignment, automatic anchor pro
 - [EXT-007 — Learning Filtering Methods](EXT-007-Learning-Filtering-Methods-and-Computational-Responsibility-Allocation.md)
 - [EX-015 — Incremental Search and Method Learning](../examples/EX-015-Incremental-Search-and-Method-Learning-Lab.md)
 - [EX-016 — Historical Market Replay and Out-of-Sample Lab](../examples/EX-016-Historical-Market-Replay-and-Out-of-Sample-Lab.md)
-
-These are relative references to the planned repository assets. Their existence in the assembled release should be checked during release review.
 
 > Let qualified search results and unexplained residuals generate new research objects, but separate proposal from validation, preserve exploration beyond known families, and allow patterns and discovery methods to grow only through qualified evidence.

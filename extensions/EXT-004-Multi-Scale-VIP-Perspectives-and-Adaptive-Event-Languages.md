@@ -241,7 +241,7 @@ Internal reading paths:
 
 Related SI research directions include Language-Mediated Structural Intelligence (LMSI), Market Curve Normalization and Method Learning Proliferation (MCN-MLP), FIU, NCII, GSTFI, and DGML-IFL. These are conceptual connections, not independent empirical evidence for the proposed architecture.
 
-Planned figure: `../figures/Fig-003-VIP-Events-and-Market-Curve-Event-Language.png` (shared vocabulary foundation; no new figure required).
+Figure: `../figures/Fig-003-VIP-Events-and-Market-Curve-Event-Language.png` (shared vocabulary foundation; no new figure required).
 
 **Guiding principle:** Preserve the observations, qualify each Perspective independently, maintain stable language interfaces, and learn new representations only through controlled evidence and independent validation.
 

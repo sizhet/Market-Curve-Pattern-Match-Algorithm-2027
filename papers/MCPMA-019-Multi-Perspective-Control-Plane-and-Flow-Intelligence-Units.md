@@ -141,7 +141,7 @@ MarketResearchFIU
 
 This hierarchy expresses responsibility, not necessarily a serial call sequence. OrganizationalSearchFIU may schedule PatternSearchFIU for surviving leaf pairs. Shared evidence and intermediate resources are referenced rather than copied. The actual execution dependency graph must be acyclic for a frozen run; feedback produces a new run or method generation.
 
-See the planned architecture illustration in [Fig-001](../figures/Fig-001-Market-Curve-Pattern-Matching-Algorithm-2027-Overview.png) and the integration view in [Fig-012](../figures/Fig-012-Three-Phase-Integration-and-Computational-Economics.png).
+See the architecture illustration in [Fig-001](../figures/Fig-001-Market-Curve-Pattern-Matching-Algorithm-2027-Overview.png) and the integration view in [Fig-012](../figures/Fig-012-Three-Phase-Integration-and-Computational-Economics.png).
 
 ## 9. Three-phase orchestration and progressive reference formation
 
@@ -274,4 +274,4 @@ Future work includes learned filter ordering, adaptive perspective selection, di
 
 Related research repositories: [Flow Intelligence Units](https://github.com/sizhet/Flow-Intelligence-Units), [Method Evolution and Transfer](https://github.com/sizhet/Method-Evolution-and-Transfer), [Dynamic Growing Method Learning and Iterative Localization](https://github.com/sizhet/Dynamic-Growing-Method-Learning-and-Iterative-Localization), and [Mountain-Echo Search and Structural Intelligence](https://github.com/sizhet/Mountain-Echo-Search-and-Structural-Intelligence). These are conceptual research connections, not empirical performance evidence.
 
-Repository links refer to the planned v0.1.0 layout; companion assets may still be under preparation.
+Repository links refer to the v0.1.0 layout; companion assets may still be under preparation.

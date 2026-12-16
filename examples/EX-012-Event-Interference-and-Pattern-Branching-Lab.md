@@ -10,8 +10,6 @@ Turn a qualified morphological pattern into a candidate family of context-condit
 
 ![Conditional branching architecture](../figures/Fig-015-Per-Event-Interference-and-Conditional-Branching.png)
 
-The figure is a planned repository asset. This lab does not require it to execute.
-
 ## 2. Four interference perspectives
 
 | Perspective | Question | Responsible computation |

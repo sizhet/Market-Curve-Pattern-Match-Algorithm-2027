@@ -6,7 +6,7 @@
 
 ![Per-Event Interference and Conditional Branching](../figures/Fig-015-Per-Event-Interference-and-Conditional-Branching.png)
 
-*Figure 15. Shared morphological evidence, event-conditioned outcome comparison, and evidence-gated differential branching. Planned illustration.*
+*Figure 15. Shared morphological evidence, event-conditioned outcome comparison, and evidence-gated differential branching.*
 
 ## Abstract
 
@@ -284,5 +284,3 @@ The mathematical identities and synthetic calculations in this paper are distinc
 - [EX-012 — Event interference and pattern branching lab](../examples/EX-012-Event-Interference-and-Pattern-Branching-Lab.md)
 - [Market validation and backtest protocol](../research/MARKET-VALIDATION-AND-BACKTEST-PROTOCOL.md)
 - [Open residuals and relay](../research/OPEN-RESIDUALS-AND-RELAY.md)
-
-*Forward references follow the planned repository structure; assets may be generated in subsequent steps.*

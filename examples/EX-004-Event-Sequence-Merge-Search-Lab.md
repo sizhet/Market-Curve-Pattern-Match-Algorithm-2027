@@ -251,4 +251,4 @@ The reference lab passes when its assertions reproduce the declared windows, cor
 
 The next lab, [EX-005 — Dynamic Filler Downgrade](EX-005-Dynamic-Filler-Downgrade-Lab.md), develops the qualification plugin and its Control Plane. See also [MCPMA-005](../papers/MCPMA-005-Event-Sequence-Search-and-First-Phase-Localization.md) and [MCPMA-006](../papers/MCPMA-006-Control-Plane-Driven-Dynamic-Filler-Qualification.md).
 
-Planned illustration: [Fig-006 — Event Sequence Search and Merge Localization](../figures/Fig-006-Event-Sequence-Search-and-Merge-Localization.png).
+Illustration: [Fig-006 — Event Sequence Search and Merge Localization](../figures/Fig-006-Event-Sequence-Search-and-Merge-Localization.png).

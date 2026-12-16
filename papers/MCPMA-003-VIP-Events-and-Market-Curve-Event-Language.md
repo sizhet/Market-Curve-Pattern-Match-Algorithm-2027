@@ -221,7 +221,7 @@ Market practitioners can contribute annotated patterns, counterexamples and mean
 - [EXT-004 — Multi-scale perspectives](../extensions/EXT-004-Multi-Scale-VIP-Perspectives-and-Adaptive-Event-Languages.md)
 - [LMSI — Language-Mediated Structural Intelligence](https://github.com/sizhet/Language-Mediated-Structural-Intelligence)
 
-Repository-relative links anticipate the planned v0.1.0 assets. Related-work and novelty comparisons are reserved for the research baseline document.
+Repository-relative links anticipate the v0.1.0 assets. Related-work and novelty comparisons are reserved for the research baseline document.
 
 ## 17. Conclusion
 

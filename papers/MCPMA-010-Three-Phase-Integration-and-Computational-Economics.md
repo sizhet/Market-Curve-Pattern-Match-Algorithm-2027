@@ -6,7 +6,7 @@ Status: Proposed architecture, mathematical analysis and illustrative calculatio
 
 ![Three-phase integration and computational economics](../figures/Fig-012-Three-Phase-Integration-and-Computational-Economics.png)
 
-*Figure 12 (planned). Progressive localization, geometric filtering and structural qualification, with evidence-preserving interfaces and feedback-driven method evolution.*
+*Figure 12. Progressive localization, geometric filtering and structural qualification, with evidence-preserving interfaces and feedback-driven method evolution.*
 
 ## Abstract
 
@@ -226,5 +226,3 @@ For practitioners, the immediate value proposition is transparent retrieval of c
 - [EXT-007 — Learning responsibility allocation](../extensions/EXT-007-Learning-Filtering-Methods-and-Computational-Responsibility-Allocation.md)
 - [Benchmark design](../research/BENCHMARK-DESIGN-AND-METRICS.md)
 - [MVP validation roadmap](../research/MVP-VALIDATION-ROADMAP.md)
-
-Links to later assets and Figure 12 are planned repository-relative references; their presence is to be checked before release.

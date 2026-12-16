@@ -3,7 +3,7 @@
 **Market Curve Pattern Matching Algorithm 2027**  
 *Multi-Perspective Localization, Anchor-Based Framing, Structural Matching, and Growing Market Intelligence*
 
-Target release: **v0.1.0**. This index describes the planned release inventory, not a certification of implementation or publication.
+Target release: **v0.1.0**. This index describes the release inventory, not a certification of implementation or publication.
 
 ## 1. Repository inventory
 
@@ -17,7 +17,7 @@ Target release: **v0.1.0**. This index describes the planned release inventory, 
 | Machine-readable registries | 6 | See detailed index below |
 | Evidence and validation | 8 | See detailed index below |
 | Discussion archives | 5 | See detailed index below |
-| Research illustrations | 22 | Planned illustrations; review pending |
+| Research illustrations | 22 | Illustrations; review pending |
 | Implementation entry point | 1 | See detailed index below |
 | Open research relay | 1 | See detailed index below |
 | **Total** | **118** | Includes locally supplied LICENSE |

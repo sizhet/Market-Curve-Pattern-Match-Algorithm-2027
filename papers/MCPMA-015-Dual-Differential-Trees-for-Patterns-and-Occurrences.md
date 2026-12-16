@@ -6,7 +6,7 @@
 
 ![Dual Differential Trees for Patterns and Occurrences](../figures/Fig-016-Dual-Differential-Trees-for-Patterns-and-Occurrences.png)
 
-*Figure 16. Two independently growing structural organizations connected through shared comparison evidence. The figure is a planned repository asset.*
+*Figure 16. Two independently growing structural organizations connected through shared comparison evidence.*
 
 ## Abstract
 
@@ -230,5 +230,3 @@ Future work should explore multi-perspective tree views, overlapping group graph
 - [EX-013 — Dual Differential Tree Construction Lab](../examples/EX-013-Dual-Differential-Tree-Construction-Lab.md)
 - [EX-014 — Mountain-Echo Group-Level Rejection Lab](../examples/EX-014-Mountain-Echo-Group-Level-Rejection-Lab.md)
 - [Benchmark Design and Metrics](../research/BENCHMARK-DESIGN-AND-METRICS.md)
-
-Related assets are repository-planned references; their existence and final contents must be checked before release.

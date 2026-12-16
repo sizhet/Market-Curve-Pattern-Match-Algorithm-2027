@@ -10,7 +10,7 @@ After event-sequence localization, a candidate market curve may share the symbol
 
 ![Half-Magnitude mathematical filtering](../figures/Fig-009-Half-Magnitude-Mathematical-Filtering.png)
 
-*Figure 9. Planned illustration of anchor-relative framing and scalar filtering.*
+*Figure 9. Illustration of anchor-relative framing and scalar filtering.*
 
 ## 1. The practical problem
 
@@ -98,7 +98,7 @@ The last candidate is a deliberately constructed collision. These are arithmetic
 
 ![Half-Magnitude collisions and filtering boundaries](../figures/Fig-010-Half-Magnitude-Collisions-and-Filtering-Boundaries.png)
 
-*Figure 10. Planned illustration of distinct shapes sharing one Half-Magnitude.*
+*Figure 10. Illustration of distinct shapes sharing one Half-Magnitude.*
 
 With fixed anchor and count, any perturbations of the non-anchor prices summing to zero preserve H. The collision in Section 5 changes the intermediate prices by +1, -1, +1, -1. Its adjacent movements differ despite identical H and event-type order. H cannot uniquely identify shape, event correspondence, duration, local slope, volatility or economic context.
 
@@ -241,8 +241,6 @@ Half-Magnitude turns an anchor-relative VIP frame into a compact, inexpensive ge
 The next engineering step is to implement and compare the simplest complete-frame HM filter, then introduce uncertainty, alternative descriptors and hierarchical search only as evidence warrants. This is a bottom-up path from a small mathematical primitive to growing filtering-method intelligence.
 
 ### Related project assets
-
-The following relative links follow the planned repository structure; assets not yet generated are forward references.
 
 - [MCPMA-007 — Anchor-based framing](MCPMA-007-Triggering-Anchor-Based-Delta-Curve-and-Framing.md)
 - [MCPMA-009 — Structural scoring trees](MCPMA-009-Pairwise-Comparison-and-Structural-Similarity-Scoring-Trees.md)

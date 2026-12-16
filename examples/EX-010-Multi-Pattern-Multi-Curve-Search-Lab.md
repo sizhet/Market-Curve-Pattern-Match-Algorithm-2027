@@ -286,4 +286,4 @@ This lab establishes a finite executable example, not a proof of market effectiv
 - [EX-009 — End-to-End Three-Phase Search Lab](EX-009-End-to-End-Three-Phase-Search-Lab.md)
 - [EX-011 — Pattern Impact and Effectiveness Lab](EX-011-Pattern-Impact-and-Effectiveness-Lab.md)
 - [EX-013 — Dual Differential Tree Construction Lab](EX-013-Dual-Differential-Tree-Construction-Lab.md)
-- Planned illustration: [Fig-014 — Multi-Pattern and Multi-Curve Organization](../figures/Fig-014-Multi-Pattern-and-Multi-Curve-Organization.png)
+- Illustration: [Fig-014 — Multi-Pattern and Multi-Curve Organization](../figures/Fig-014-Multi-Pattern-and-Multi-Curve-Organization.png)

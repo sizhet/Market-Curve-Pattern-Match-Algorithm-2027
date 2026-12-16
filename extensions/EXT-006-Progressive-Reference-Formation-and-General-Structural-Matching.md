@@ -261,7 +261,7 @@ Advance only after the preceding contract is testable. The initial MVP should no
 - [EX-003 — Two Delta Reference Systems](../examples/EX-003-Two-Delta-Reference-Systems-Lab.md)
 - [EXT-002 — Missing VIP and Responsibility Routing](EXT-002-Missing-VIP-Intelligence-and-Upstream-Responsibility-Routing.md)
 - [EXT-005 — Alternative Framing and Normalization](EXT-005-Alternative-VIP-Framing-and-Normalization-Methods.md)
-- [EXT-007 — Learning Filtering Methods](EXT-007-Learning-Filtering-Methods-and-Computational-Responsibility-Allocation.md) (planned companion).
+- [EXT-007 — Learning Filtering Methods](EXT-007-Learning-Filtering-Methods-and-Computational-Responsibility-Allocation.md)
 
 The principal contribution proposed here is a separation of reference availability, reference qualification and computational responsibility. The mathematical identities are established under their stated assumptions; the general architecture and its economic advantages require empirical validation. The terminology PRF is a project research label, not a claim of exclusive novelty.
 

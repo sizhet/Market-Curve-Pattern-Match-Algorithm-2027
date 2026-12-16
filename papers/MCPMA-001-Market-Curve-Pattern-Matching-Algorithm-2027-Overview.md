@@ -228,7 +228,7 @@ Engineers may proceed to [MCPMA-004](MCPMA-004-Reference-Decoupling-and-Multi-Ph
 
 Related project directions include MI-SESI (market informetrics), MCN-MLP (curve normalization), LMSI (event language), CICWE (encoding cooperation), TCI (trajectory geometry), MES-SI (Mountain-Echo), DGML-IFL (counterexample-driven method learning), FIU (flow intelligence units), NCII (conditional inheritance), GSTFI (structural scoring and interfaces), and SI-CARO (research synthesis). These are conceptual research connections, not independent validation of this architecture.
 
-See the planned [claims register](../research/CLAIMS-AND-EVIDENCE.md), [benchmark design](../research/BENCHMARK-DESIGN-AND-METRICS.md), [MVP roadmap](../research/MVP-VALIDATION-ROADMAP.md), and [relay invitation](../RELAY-INVITATION.md). Repository-relative links and the figure reference are reserved for companion assets in the planned release; they may not resolve during staged generation.
+See the [claims register](../research/CLAIMS-AND-EVIDENCE.md), [benchmark design](../research/BENCHMARK-DESIGN-AND-METRICS.md), [MVP roadmap](../research/MVP-VALIDATION-ROADMAP.md), and [relay invitation](../RELAY-INVITATION.md). Repository-relative links and the figure reference are reserved for companion assets in the release; they may not resolve during staged generation.
 
 ## 17. Conclusion
 

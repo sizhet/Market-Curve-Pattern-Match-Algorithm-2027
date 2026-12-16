@@ -18,7 +18,7 @@ Normative terms SHALL, SHOULD and MAY indicate requirements, recommendations and
 - [SPEC-002](SPEC-002-VIP-Extraction-and-Event-Word-Encoding.md): P/V/C/F encoding, deterministic event ordering and confirmation.
 - [SPEC-003](SPEC-003-Target-Pattern-and-Occurrence-Data-Model.md): pattern, candidate and occurrence identity.
 - [SPEC-004](SPEC-004-Adjacent-Delta-and-Anchor-Delta-Reference-Transform.md): effective adjacency and coordinate compatibility.
-- [SPEC-006](SPEC-006-Dynamic-Filler-Plugin-and-Qualification-Control.md): planned qualification plugin contract.
+- [SPEC-006](SPEC-006-Dynamic-Filler-Plugin-and-Qualification-Control.md): qualification plugin contract.
 
 Phase 1 SHALL NOT treat a symbolic match as an accepted occurrence, compute a final structural score, or use future market outcomes to select candidates in a historical replay. Phase 2 independently qualifies the anchor and frame. Phase 3 independently establishes fine correspondence and structural qualification.
 

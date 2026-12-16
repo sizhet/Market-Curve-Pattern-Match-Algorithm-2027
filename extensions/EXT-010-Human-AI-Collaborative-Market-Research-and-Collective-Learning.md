@@ -282,5 +282,3 @@ The next step is not simply to connect more participants. It is to establish a s
 - [EXT-009 — LLM-Assisted Method Distillation](EXT-009-LLM-Assisted-Market-Pattern-Engineering-and-Method-Distillation.md)
 - [Research high-water marks](../research/RESEARCH-HIGH-WATER-MARKS.md)
 - [Collaborative familiarity discussion](../discussions/DISC-005-Collaborative-Familiarity-and-Collective-Learning.md)
-
-The figure and companion links follow the planned repository layout; their presence in the assembled release must be checked before publication.

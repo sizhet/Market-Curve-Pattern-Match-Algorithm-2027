@@ -5,7 +5,7 @@ Version: v0.1.0 | Core paper 005 | Status: proposed engineering architecture
 
 ![Event sequence search and merge localization](../figures/Fig-006-Event-Sequence-Search-and-Merge-Localization.png)
 
-*Figure 006. Planned illustration of event encoding, reusable indexing, candidate generation, merge verification and downstream handoff.*
+*Figure 006. Illustration of event encoding, reusable indexing, candidate generation, merge verification and downstream handoff.*
 
 ## Abstract
 
@@ -231,7 +231,7 @@ The research contribution is the integration of reusable local-reference encodin
 - [Benchmark design](../research/BENCHMARK-DESIGN-AND-METRICS.md)
 - [Baselines and related work](../research/BASELINES-AND-RELATED-WORK.md)
 
-These are planned repository cross-references. Implementation, literature comparison and measured results remain open relay work.
+These are repository cross-references. Implementation, literature comparison and measured results remain open relay work.
 
 ## Conclusion
 

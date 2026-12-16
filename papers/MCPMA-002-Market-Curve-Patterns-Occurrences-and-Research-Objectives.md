@@ -270,8 +270,6 @@ Market practitioners can contribute explicit target definitions, contextual hypo
 -   [EX-001 --- Simple pattern walkthrough](../examples/EX-001-A-Simple-Market-Curve-Pattern-Walkthrough.md)
 -   [Market validation protocol](../research/MARKET-VALIDATION-AND-BACKTEST-PROTOCOL.md)
 
-These links refer to planned repository assets; some may not yet exist during staged generation.
-
 ## Conclusion
 
 A market pattern becomes an engineering research object when its definition, evidence, qualification, identity, and evaluation contract are explicit. MCPMA-2027 separates locating a structure, qualifying its resemblance, measuring subsequent market behavior, and validating a market hypothesis. This separation enables practitioners and engineers to collaborate on reproducible research while preserving the boundary between mathematical recognition and empirical market effectiveness.

@@ -11,7 +11,7 @@ A market researcher rarely searches for only one pattern in one price series. A 
 
 ![Multi-pattern and multi-curve organization](../figures/Fig-014-Multi-Pattern-and-Multi-Curve-Organization.png)
 
-*Figure 14. Proposed shared matching substrate and multiple organizational perspectives. The illustration is a planned repository asset, not evidence of an implemented system.*
+*Figure 14. Proposed shared matching substrate and multiple organizational perspectives.*
 
 ## 1. From a matching algorithm to a research system
 

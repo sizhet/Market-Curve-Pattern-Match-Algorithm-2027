@@ -251,4 +251,4 @@ MCPMA-2027 offers a testable engineering program for this proposition. Its long-
 - [Future directions](../FUTURE-DIRECTIONS.md)
 - [Relay invitation](../RELAY-INVITATION.md)
 
-All repository references are planned relative paths in the v0.1.0 structure. Figures, specifications, registries and experimental protocols must be checked for consistency before release.
+

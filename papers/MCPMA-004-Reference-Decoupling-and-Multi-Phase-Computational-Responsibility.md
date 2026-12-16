@@ -5,7 +5,7 @@ Version: v0.1.0 | Research and engineering proposal
 
 ![Adjacent Delta and Triggering Anchor Delta](../figures/Fig-004-Adjacent-Delta-and-Triggering-Anchor-Delta.png)
 
-*Figure 4. Two reference systems over the same underlying curve. Planned repository illustration.*
+*Figure 4. Two reference systems over the same underlying curve.*
 
 ## Abstract
 
@@ -90,7 +90,7 @@ If the anchor is changed to index 3 while the frame is held fixed, the Half-Magn
 
 ![Reference Availability and Progressive Reference Formation](../figures/Fig-005-Reference-Availability-and-Progressive-Reference-Formation.png)
 
-*Figure 5. Planned illustration of reference availability and responsibility transfer.*
+*Figure 5. Illustration of reference availability and responsibility transfer.*
 
 The target anchor may be known at query construction. The corresponding candidate anchor is not necessarily known before localization. Phase 1 therefore returns candidate intervals and candidate anchor hypotheses; Phase 2 constructs a frame relative to each admissible hypothesis. Phase 3 may refine correspondence or request a revised anchor, subject to explicit budgets and requalification.
 
@@ -187,8 +187,6 @@ The novelty of the architecture relative to established time-series search and f
 - [EX-003 — Two Reference Systems Lab](../examples/EX-003-Two-Delta-Reference-Systems-Lab.md)
 - [EXT-006 — Progressive Reference Formation](../extensions/EXT-006-Progressive-Reference-Formation-and-General-Structural-Matching.md)
 - [Research hypotheses](../research/TESTABLE-HYPOTHESES.md)
-
-These links follow the planned repository structure; assets may be generated in subsequent release preparation.
 
 ## Conclusion
 

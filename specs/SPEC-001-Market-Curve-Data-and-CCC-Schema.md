@@ -223,7 +223,7 @@ The tables define a conceptual schema and JSON examples. A machine-enforced JSON
 - [SPEC-003 — Target Pattern and Occurrence Data Model](SPEC-003-Target-Pattern-and-Occurrence-Data-Model.md)
 - [SPEC-004 — Reference Transform](SPEC-004-Adjacent-Delta-and-Anchor-Delta-Reference-Transform.md)
 - [SPEC-014 — Control Plane Settings and Method Versioning](SPEC-014-Control-Plane-Settings-and-Method-Versioning.md)
-- [Canonical example data](../registry/CANONICAL-EXAMPLE-DATA.json) and [metric registry](../registry/METRIC-REGISTRY.json) (planned).
-- [Fig-003 — VIP Events and Market Curve Event Language](../figures/Fig-003-VIP-Events-and-Market-Curve-Event-Language.png) (planned).
+- [Canonical example data](../registry/CANONICAL-EXAMPLE-DATA.json) and [metric registry](../registry/METRIC-REGISTRY.json) 
+- [Fig-003 — VIP Events and Market Curve Event Language](../figures/Fig-003-VIP-Events-and-Market-Curve-Event-Language.png)
 
 **Design principle:** Preserve evidence once, derive purpose-specific CCC explicitly, and reuse only what remains qualified.

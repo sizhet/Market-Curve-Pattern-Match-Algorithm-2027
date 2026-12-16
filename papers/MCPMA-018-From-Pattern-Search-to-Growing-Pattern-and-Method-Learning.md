@@ -228,5 +228,3 @@ Three closures remain essential: mathematical correctness, computational economi
 - [EXT-009 — LLM-Assisted Market Pattern Engineering](../extensions/EXT-009-LLM-Assisted-Market-Pattern-Engineering-and-Method-Distillation.md)
 - [EX-015 — Incremental Search and Method Learning Lab](../examples/EX-015-Incremental-Search-and-Method-Learning-Lab.md)
 - [MVP Validation Roadmap](../research/MVP-VALIDATION-ROADMAP.md)
-
-Relative links identify planned repository assets; their existence and consistency should be checked during release assembly.

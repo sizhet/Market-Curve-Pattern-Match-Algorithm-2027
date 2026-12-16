@@ -4,7 +4,7 @@
 **Version:** v0.1.0  
 **Status:** Proposed engineering specification; implementation and empirical validation pending.  
 **Dependencies:** SPEC-001 through SPEC-006; MCPMA-007 and MCPMA-008.  
-**Companion figure:** [Fig-008 — Triggering Anchor-Based VIP Framing](../figures/Fig-008-Triggering-Anchor-Based-VIP-Framing.png) (planned repository asset).
+**Companion figure:** [Fig-008 — Triggering Anchor-Based VIP Framing](../figures/Fig-008-Triggering-Anchor-Based-VIP-Framing.png).
 
 ## 1. Purpose and scope
 

@@ -5,7 +5,7 @@ Version: v0.1.0 | Core engineering paper | Proposed architecture, not an empiric
 
 ![Control Plane and Dynamic Filler Qualification](../figures/Fig-007-Control-Plane-and-Dynamic-Filler-Qualification.png)
 
-*Figure 007. Stable sequence-search machinery, contextual event qualification, reversible evidence retention, and feedback-driven policy evolution. Planned architecture illustration.*
+*Figure 007. Stable sequence-search machinery, contextual event qualification, reversible evidence retention, and feedback-driven policy evolution. Architecture illustration.*
 
 ## Abstract
 
@@ -224,7 +224,5 @@ This extension connects Language Scaling, stable learnable interfaces, Flow Inte
 - [EXT-002 — Missing VIP Intelligence](../extensions/EXT-002-Missing-VIP-Intelligence-and-Upstream-Responsibility-Routing.md)
 - [EXT-003 — Contextual Structural Nodes](../extensions/EXT-003-From-Dynamic-Filler-Words-to-Contextual-Structural-Nodes.md)
 - [Research hypotheses](../research/TESTABLE-HYPOTHESES.md)
-
-These links follow the planned repository structure; companion assets may still be under preparation.
 
 Dynamic filler qualification is a small interface with potentially substantial architectural consequences. Rather than forcing a generic search engine to solve every domain-specific alignment problem, it assigns contextual importance to a dedicated, evolvable computational unit. The result is a testable path from exact symbolic localization toward controlled near-aligned search, while preserving the evidence required for downstream qualification and future method learning.

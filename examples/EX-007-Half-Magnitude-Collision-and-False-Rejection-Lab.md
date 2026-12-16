@@ -231,6 +231,6 @@ Inputs: qualified anchor refs, frame summary refs, perspective and metric IDs, r
 
 Related specifications: [SPEC-008](../specs/SPEC-008-Half-Magnitude-Filtering-Algorithm.md), [SPEC-009](../specs/SPEC-009-VIP-Correspondence-and-Scoring-Tree-Algorithm.md), [SPEC-014](../specs/SPEC-014-Control-Plane-Settings-and-Method-Versioning.md). Continue with [EX-008](EX-008-Pairwise-Scoring-Tree-Fine-Matching-Lab.md). Group-level extensions are developed in SPEC-013 and EX-014.
 
-The split-frame proposal, threshold settings and cost model require independent validation. The fixture proves only the stated arithmetic and illustrates the conditional mathematical certificate. No real-market effectiveness, speedup or generalization is claimed. Repository links are planned relative paths and should be checked during release integration.
+The split-frame proposal, threshold settings and cost model require independent validation. The fixture proves only the stated arithmetic and illustrates the conditional mathematical certificate. No real-market effectiveness, speedup or generalization is claimed. 
 
 > Learn not merely how to reject more candidates, but under which computational contracts rejection is qualified. Preserve collisions and false rejections as distinct residual resources for growing method intelligence.

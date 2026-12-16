@@ -414,6 +414,6 @@ Allowed conclusions: SUPPORTED_WITHIN_SCOPE, NOT_SUPPORTED, INCONCLUSIVE, INVALI
 
 ## 7. Relay and open research
 
-Send failed cases to [OPEN-RESIDUALS-AND-RELAY](OPEN-RESIDUALS-AND-RELAY.md) with the smallest reproducible counterexample and affected contract. Record qualified findings in the claims ledger without erasing earlier revisions. The planned [benchmark design](BENCHMARK-DESIGN-AND-METRICS.md), [market validation protocol](MARKET-VALIDATION-AND-BACKTEST-PROTOCOL.md), and [MVP roadmap](MVP-VALIDATION-ROADMAP.md) will refine execution details. No empirical claim is promoted by this document alone.
+Send failed cases to [OPEN-RESIDUALS-AND-RELAY](OPEN-RESIDUALS-AND-RELAY.md) with the smallest reproducible counterexample and affected contract. Record qualified findings in the claims ledger without erasing earlier revisions. The [benchmark design](BENCHMARK-DESIGN-AND-METRICS.md), [market validation protocol](MARKET-VALIDATION-AND-BACKTEST-PROTOCOL.md), and [MVP roadmap](MVP-VALIDATION-ROADMAP.md) will refine execution details. No empirical claim is promoted by this document alone.
 
 The goal is not to maximize the number of supported hypotheses, but to discover where specialized computational responsibilities, their organization and their evolution deliver reproducible comparative advantages.

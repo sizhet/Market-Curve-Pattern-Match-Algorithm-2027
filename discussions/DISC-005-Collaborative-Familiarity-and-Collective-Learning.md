@@ -166,4 +166,4 @@ The five discussion archives together record the movement from an original marke
 
 > Preserve the shared research state, not an assumption of shared consciousness. Scale qualified inheritance, not merely participation. Let collaborative familiarity improve the search for methods without weakening independent validation.
 
-For implementation and validation boundaries, see the [MVP Validation Roadmap](../research/MVP-VALIDATION-ROADMAP.md), [Claims and Evidence](../research/CLAIMS-AND-EVIDENCE.md) and [Benchmark Design and Metrics](../research/BENCHMARK-DESIGN-AND-METRICS.md). The proposed figure is a forward reference to a planned release asset.
+For implementation and validation boundaries, see the [MVP Validation Roadmap](../research/MVP-VALIDATION-ROADMAP.md), [Claims and Evidence](../research/CLAIMS-AND-EVIDENCE.md) and [Benchmark Design and Metrics](../research/BENCHMARK-DESIGN-AND-METRICS.md). 

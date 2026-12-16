@@ -1,6 +1,6 @@
 # Figure Index — MCPMA-2027
 **Version:** v0.1.0 | **Status:** Draft integration and release review
-This index covers all 22 planned English-language figures for Market Curve Pattern Matching Algorithm 2027. It records recommended insertion points and a provisional correction register based on the generation-stage discussion, not a fresh pixel-by-pixel audit. No figure is certified for release by this index. See [CONTENTS](CONTENTS.md), [GLOSSARY](GLOSSARY.md) and [claims and evidence](research/CLAIMS-AND-EVIDENCE.md).
+This index covers all 22 English-language figures for Market Curve Pattern Matching Algorithm 2027. It records recommended insertion points and a provisional correction register based on the generation-stage discussion, not a fresh pixel-by-pixel audit. No figure is certified for release by this index. See [CONTENTS](CONTENTS.md), [GLOSSARY](GLOSSARY.md) and [claims and evidence](research/CLAIMS-AND-EVIDENCE.md).
 ## 1. Master index
 | Figure | Primary insertion | Priority |
 |---|---|---|
