@@ -1,0 +1,51 @@
+# MCPMA-2027 — initial research release metadata.
+# Confirm author attribution and repository URL before publication.
+# Add the actual release date, version-specific DOI and license identifier
+# only after they have been confirmed. The year in the title is not a release date.
+cff-version: 1.2.0
+message: "If you use this research, please cite this version of the research repository."
+title: "Market Curve Pattern Matching Algorithm 2027"
+type: software
+version: "0.1.0"
+authors:
+  - family-names: Tan
+    given-names: Sizhe
+repository-code: "https://github.com/sizhet/Market-Curve-Pattern-Matching-Algorithm-2027"
+abstract: >-
+  MCPMA-2027 proposes a multi-perspective architecture for market curve
+  pattern localization, anchor-based framing, structural matching, and growing
+  market intelligence. Its three-phase computational pipeline separates
+  VIP event-language sequence localization using adjacent deltas,
+  triggering-anchor-based geometric filtering using anchor deltas and
+  Half-Magnitude, and pairwise structural fine matching using similarity
+  scoring trees. Control-plane-driven dynamic filler qualification,
+  progressive reference formation, multi-pattern and multi-curve organization,
+  per-event interference analysis, dual differential trees, Mountain-Echo
+  search, and historical computation reuse provide foundations for growing
+  pattern and method intelligence. Independent market impact and effectiveness
+  evaluation is separated from structural recognition. The repository contains
+  research papers, engineering specifications, synthetic canonical examples,
+  extensions, machine-readable registries, research protocols, and open relay
+  directions. This version is a research and engineering proposal, not a
+  completed software implementation, independently validated market strategy,
+  or demonstrated computational performance improvement.
+keywords:
+  - Market Curve Pattern Matching
+  - MCPMA-2027
+  - Structural Intelligence
+  - Market Informetrics
+  - Time Series Pattern Matching
+  - VIP Event Language
+  - Dynamic Filler Qualification
+  - Reference Decoupling
+  - Progressive Reference Formation
+  - Anchor-Based Framing
+  - Half-Magnitude
+  - Structural Scoring Trees
+  - Multi-Perspective Computational Responsibility
+  - Differential Trees
+  - Mountain-Echo Search
+  - Flow Intelligence Units
+  - Method Learning
+  - Growing Market Intelligence
+  - Collective Learning

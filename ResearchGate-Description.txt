@@ -1,0 +1,29 @@
+Market Curve Pattern Matching Algorithm 2027 (MCPMA-2027)
+
+Multi-Perspective Localization, Anchor-Based Framing, Structural Matching, and Growing Market Intelligence
+
+Version 0.1.0
+
+MCPMA-2027 proposes a Structural Intelligence (SI) architecture for locating occurrences of target market curve patterns, qualifying structural similarity, measuring subsequent market impacts, and investigating pattern effectiveness under independently validated conditions.
+
+The central research idea is multi-perspective computational responsibility sharing: rather than requiring one expensive matching algorithm to solve every aspect of the problem, the architecture distributes complementary responsibilities across three phases:
+
+1.  Event Sequence Localization: Peak, Valley, Cliff and Filler event words, adjacent-delta representations, and a generic sequence search engine provide candidate localization. Control-plane-driven dynamic filler qualification allows context-dependent skipping of low-quality events while preserving original evidence.
+
+2.  Anchor-Based Geometric Filtering: A candidate triggering anchor establishes a common reference for VIP framing. Half-Magnitude, defined as anchor value minus the mean value of the designated frame members, provides a low-cost geometric descriptor. Certified exclusion requires compatible mathematical bounds and qualification contracts; equal Half-Magnitude does not establish structural equivalence.
+
+3.  Structural Fine Matching: Explicit correspondence, pairwise comparison and hierarchical similarity scoring trees support final structural qualification, confidence assessment and residual localization.
+
+A key engineering principle is Reference-Decoupled Computational Responsibility. Adjacent-delta and anchor-delta representations are mathematically related but serve different computational purposes. Progressive Reference Formation allows upstream localization to establish references required by downstream qualification.
+
+The architecture extends to multiple patterns and curves, per-event interference, conditional pattern branching, dual differential trees, Mountain-Echo Search, and dependency-aware reuse of historical computation. These extensions provide a proposed pathway from known-pattern search toward growing pattern and method intelligence, with method proposal, execution and verification treated as distinct responsibilities.
+
+Structural recognition, market impact measurement and empirical effectiveness are explicitly separated. A structural match is not evidence of predictive power or trading profitability. Market evaluation requires decision-time evidence, temporal separation, suitable baselines, transaction costs, and independent out-of-sample validation.
+
+The v0.1.0 research package is designed to include 20 core papers, 14 specifications, 16 canonical examples, 10 extensions, six machine-readable registries, eight research documents, five discussion archives and 22 conceptual figures, together with navigation and release assets. A staged MVP roadmap and six proposed research relay directions support reproducible implementation and independent evaluation.
+
+The broader research outlook includes Principle Learning and Growing Market Intelligence (PL-GMI), and Growing Human-AI Collaborative Intelligence and Collective Learning (HACI-CL). Both are proposed future research directions rather than validated capabilities of the present system.
+
+This version presents a research architecture, mathematical relationships, synthetic examples and engineering validation plans. Comparative performance, academic novelty and empirical market effectiveness remain to be established. Independent replication, counterexamples, alternative methods and qualified research inheritance are welcomed.
+
+Keywords: Market Curve Pattern Matching; Structural Intelligence; Market Informetrics; Time Series Pattern Matching; VIP Event Language; Dynamic Filler Qualification; Reference Decoupling; Progressive Reference Formation; Anchor-Based Framing; Half-Magnitude; Structural Scoring Trees; Differential Trees; Mountain-Echo Search; Method Learning; Growing Market Intelligence; Collective Learning.
