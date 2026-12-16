@@ -7,6 +7,8 @@ message: "If you use this research, please cite this version of the research rep
 title: "Market Curve Pattern Matching Algorithm 2027"
 type: software
 version: "0.1.0"
+license: Apache-2.0
+date-released: '2026-12-16'
 authors:
   - family-names: Tan
     given-names: Sizhe
