@@ -224,4 +224,11 @@ The repository is intended for research and engineering education, not personali
 
 ---
 
+## DBM-SI Series Navigation
+
+See:\
+[./research/DBM-SI-Series-of-gitHub-Repositories/DBM-SI-Series-of-gitHub-Repositories.md](./research/DBM-SI-Series-of-gitHub-Repositories/DBM-SI-Series-of-gitHub-Repositories.md)
+
+---
+
 **Research guiding principle:** Structural Intelligence can grow not only by improving individual computational units, but also by improving the allocation, organization, cooperation and evolution of their computational responsibilities.

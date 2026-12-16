@@ -417,4 +417,8 @@
     From Structural Computing to Growing, Collective, and Evolutionary Intelligence. \
     Repository: https://github.com/sizhet/Structural-Intelligence-Comparative-Advantages-and-Research-Outlook
     
-            
+114. Market Curve Pattern Matching Algorithm 2027 (MCPMA-2027) - \
+    Multi-Perspective Localization, Anchor-Based Framing, Structural Matching, and Growing Market Intelligence. \ 
+    Repository: https://github.com/sizhet/Market-Curve-Pattern-Match-Algorithm-2027
+    
+                
