@@ -27,7 +27,7 @@ Let the versioned target library be $\mathcal P=\{P_1,\ldots,P_m\}$ and the curv
 
 Let $\theta$ identify the complete matching policy, including extraction, encoding, framing, correspondence, scoring, and qualification versions. Define
 
-$$\mathcal O_{ij}^{\theta}=\operatorname{Match}(P_i,C_j;\theta).$$
+$$\mathcal O_{ij}^{\theta}=\mathrm{Match}(P_i,C_j;\theta).$$
 
 The result is a set of qualified occurrences, not merely a Boolean or a single best score. Each occurrence carries an interval, anchor, correspondence, evidence, score, and availability time. Candidate and rejected records may be retained separately for audit and learning.
 
