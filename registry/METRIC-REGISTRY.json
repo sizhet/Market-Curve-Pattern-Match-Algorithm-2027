@@ -1,0 +1,912 @@
+{
+  "registry_id": "METRIC-REGISTRY",
+  "schema_version": "0.1.0",
+  "release_version": "0.1.0",
+  "language": "en",
+  "status": "PROPOSED",
+  "description": "Versioned evaluation definitions for independent computational responsibilities; not measured market performance.",
+  "metric_count": 46,
+  "companion_registries": [
+    "PATTERN-REGISTRY.json",
+    "METHOD-REGISTRY.json",
+    "PERSPECTIVE-REGISTRY.json",
+    "CONTROL-PLANE-DEFAULTS.json",
+    "CANONICAL-EXAMPLE-DATA.json"
+  ],
+  "contract_ref": {
+    "contract_id": "PC-001",
+    "revision": 1
+  },
+  "conventions": {
+    "ratio": "Fractions, not percentage points; multiply by 100 only for display.",
+    "missing": "Null with reason; disclose denominator, coverage and exclusions.",
+    "aggregation": "Pool counts before ratios unless macro averaging explicitly declared; report weighting, uncertainty and dependence.",
+    "time": "Point-in-time evidence, matured outcomes, purged partitions and frozen methods.",
+    "comparison": "Compare same universe, contract, quality and cost boundary.",
+    "promotion": "No automatic promotion; synthetic checks are not empirical evidence.",
+    "threshold": "Thresholds belong to versioned Control Plane contracts, not universal metric definitions."
+  },
+  "metrics": [
+    {
+      "metric_id": "localization-recall",
+      "revision": 1,
+      "name": "Localization recall",
+      "category": "localization",
+      "perspective_ref": "event_sequence_localization",
+      "method_ref": "deterministic-merge",
+      "formula": "|G ∩ L| / |G|",
+      "unit": "ratio",
+      "optimization_direction": "maximize",
+      "aggregation_scope": "G: independently qualified reference matches in fixed universe; L: localized pairs; unresolved separately reported",
+      "fixture_refs": [
+        "FIX-009"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "localization-precision",
+      "revision": 1,
+      "name": "Localization precision",
+      "category": "localization",
+      "perspective_ref": "event_sequence_localization",
+      "method_ref": "deterministic-merge",
+      "formula": "|G ∩ L| / |L|",
+      "unit": "ratio",
+      "optimization_direction": "maximize",
+      "aggregation_scope": "Same fixed pair universe and reference labels",
+      "fixture_refs": [
+        "FIX-009"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "candidate-retention",
+      "revision": 1,
+      "name": "Candidate retention",
+      "category": "localization",
+      "perspective_ref": "event_sequence_localization",
+      "method_ref": "deterministic-merge",
+      "formula": "N_forward / N_input",
+      "unit": "ratio",
+      "optimization_direction": "diagnostic",
+      "aggregation_scope": "Per stage; forward includes unresolved candidates forwarded",
+      "fixture_refs": [
+        "FIX-009"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "candidate-expansion",
+      "revision": 1,
+      "name": "Candidate expansion",
+      "category": "localization",
+      "perspective_ref": "event_sequence_localization",
+      "method_ref": "deterministic-merge",
+      "formula": "N_variant / N_baseline",
+      "unit": "ratio",
+      "optimization_direction": "diagnostic",
+      "aggregation_scope": "Same input universe, deduplicated pair IDs",
+      "fixture_refs": [
+        "FIX-005"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "half-magnitude",
+      "revision": 1,
+      "name": "Signed half magnitude",
+      "category": "filtering",
+      "perspective_ref": "geometric_filtering",
+      "method_ref": "half-magnitude-filter",
+      "formula": "y_anchor - sum(y_i)/n",
+      "unit": "price units",
+      "optimization_direction": "diagnostic",
+      "aggregation_scope": "Equal-weight qualified frame, anchor membership explicit",
+      "fixture_refs": [
+        "FIX-006"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "half-magnitude-distance",
+      "revision": 1,
+      "name": "Half magnitude distance",
+      "category": "filtering",
+      "perspective_ref": "geometric_filtering",
+      "method_ref": "half-magnitude-filter",
+      "formula": "abs(H_T-H_C)",
+      "unit": "price units",
+      "optimization_direction": "minimize",
+      "aggregation_scope": "Compatible normalization and frame contract",
+      "fixture_refs": [
+        "FIX-007"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "false-rejection-rate",
+      "revision": 1,
+      "name": "False rejection rate",
+      "category": "filtering",
+      "perspective_ref": "geometric_filtering",
+      "method_ref": "half-magnitude-filter",
+      "formula": "|G ∩ R| / |G|",
+      "unit": "ratio",
+      "optimization_direction": "minimize",
+      "aggregation_scope": "G: reference positives among stage inputs; R: rejected pairs; exhaustive reference or explicitly sampled estimate",
+      "fixture_refs": [
+        "FIX-007"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "rejection-rate",
+      "revision": 1,
+      "name": "Rejection rate",
+      "category": "filtering",
+      "perspective_ref": "geometric_filtering",
+      "method_ref": "half-magnitude-filter",
+      "formula": "N_rejected / N_input",
+      "unit": "ratio",
+      "optimization_direction": "diagnostic",
+      "aggregation_scope": "Separate certified and heuristic rejections",
+      "fixture_refs": [
+        "FIX-007"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "certified-exclusion-rate",
+      "revision": 1,
+      "name": "Certified exclusion rate",
+      "category": "filtering",
+      "perspective_ref": "geometric_filtering",
+      "method_ref": "half-magnitude-filter",
+      "formula": "N_valid_certificate_pairs / N_input",
+      "unit": "ratio",
+      "optimization_direction": "maximize",
+      "aggregation_scope": "Count distinct pairs, valid current certificates only",
+      "fixture_refs": [
+        "FIX-014"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "split-frame-bound",
+      "revision": 1,
+      "name": "Split frame distance lower bound",
+      "category": "filtering",
+      "perspective_ref": "geometric_filtering",
+      "method_ref": "half-magnitude-filter",
+      "formula": "sum_b abs(sum_{i in b} residual_i)/n",
+      "unit": "price units",
+      "optimization_direction": "diagnostic",
+      "aggregation_scope": "Fixed aligned equal-weight partition of all n members",
+      "fixture_refs": [
+        "FIX-007"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "pairwise-mae",
+      "revision": 1,
+      "name": "Pairwise anchor delta MAE",
+      "category": "structural_matching",
+      "perspective_ref": "structural_matching",
+      "method_ref": "structural-scoring-tree",
+      "formula": "sum_i abs(D_C_i-D_T_i)/n",
+      "unit": "price units",
+      "optimization_direction": "minimize",
+      "aggregation_scope": "Fixed qualified correspondence; no silent dropping",
+      "fixture_refs": [
+        "FIX-008"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "geometry-score",
+      "revision": 1,
+      "name": "Geometry score",
+      "category": "structural_matching",
+      "perspective_ref": "structural_matching",
+      "method_ref": "structural-scoring-tree",
+      "formula": "max(0,1-MAE/sY)",
+      "unit": "ratio",
+      "optimization_direction": "maximize",
+      "aggregation_scope": "Positive common scale sY",
+      "fixture_refs": [
+        "FIX-008"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "root-similarity",
+      "revision": 1,
+      "name": "Root structural similarity",
+      "category": "structural_matching",
+      "perspective_ref": "structural_matching",
+      "method_ref": "structural-scoring-tree",
+      "formula": "sum_j w_j*q_j",
+      "unit": "ratio",
+      "optimization_direction": "maximize",
+      "aggregation_scope": "Nonnegative weights sum to one; mandatory gates separate; not probability",
+      "fixture_refs": [
+        "FIX-008"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "score-upper-bound",
+      "revision": 1,
+      "name": "Root score upper bound",
+      "category": "structural_matching",
+      "perspective_ref": "structural_matching",
+      "method_ref": "structural-scoring-tree",
+      "formula": "1-wG+wG*max(0,1-L/sY)",
+      "unit": "ratio",
+      "optimization_direction": "diagnostic",
+      "aggregation_scope": "L certified lower bound on MAE under same scoring contract",
+      "fixture_refs": [
+        "FIX-007"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "evidence-coverage",
+      "revision": 1,
+      "name": "Observed scoring weight",
+      "category": "structural_matching",
+      "perspective_ref": "structural_matching",
+      "method_ref": "structural-scoring-tree",
+      "formula": "sum_{j observed} w_j",
+      "unit": "ratio",
+      "optimization_direction": "maximize",
+      "aggregation_scope": "Missing score interval [sum observed wq, sum observed wq + 1-coverage]",
+      "fixture_refs": [
+        "FIX-008"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "recognition-precision",
+      "revision": 1,
+      "name": "Recognition precision",
+      "category": "structural_matching",
+      "perspective_ref": "structural_matching",
+      "method_ref": "structural-scoring-tree",
+      "formula": "TP/(TP+FP)",
+      "unit": "ratio",
+      "optimization_direction": "maximize",
+      "aggregation_scope": "Independent labels and fixed occurrence identity",
+      "fixture_refs": [
+        "FIX-011"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "recognition-recall",
+      "revision": 1,
+      "name": "Recognition recall",
+      "category": "structural_matching",
+      "perspective_ref": "structural_matching",
+      "method_ref": "structural-scoring-tree",
+      "formula": "TP/(TP+FN)",
+      "unit": "ratio",
+      "optimization_direction": "maximize",
+      "aggregation_scope": "Independent labels; unvisited and unresolved disclosed",
+      "fixture_refs": [
+        "FIX-011"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "recognition-f1",
+      "revision": 1,
+      "name": "Recognition F1",
+      "category": "structural_matching",
+      "perspective_ref": "structural_matching",
+      "method_ref": "structural-scoring-tree",
+      "formula": "2*TP/(2*TP+FP+FN)",
+      "unit": "ratio",
+      "optimization_direction": "maximize",
+      "aggregation_scope": "Same labeled universe",
+      "fixture_refs": [
+        "FIX-011"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "gross-return",
+      "revision": 1,
+      "name": "Endpoint gross return",
+      "category": "market_impact",
+      "perspective_ref": "market_evaluation",
+      "method_ref": "market-impact",
+      "formula": "s*(p_h/p_0-1)",
+      "unit": "ratio",
+      "optimization_direction": "maximize",
+      "aggregation_scope": "s in {-1,1}; entry price positive; fixed horizon",
+      "fixture_refs": [
+        "FIX-011"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "mfe",
+      "revision": 1,
+      "name": "Maximum favorable excursion",
+      "category": "market_impact",
+      "perspective_ref": "market_evaluation",
+      "method_ref": "market-impact",
+      "formula": "max(0,max_j s*(p_j/p_0-1))",
+      "unit": "ratio",
+      "optimization_direction": "diagnostic",
+      "aggregation_scope": "Observed path only; not intrabar extrema",
+      "fixture_refs": [
+        "FIX-011"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "mae-market",
+      "revision": 1,
+      "name": "Maximum adverse excursion",
+      "category": "market_impact",
+      "perspective_ref": "market_evaluation",
+      "method_ref": "market-impact",
+      "formula": "max(0,max_j -s*(p_j/p_0-1))",
+      "unit": "ratio",
+      "optimization_direction": "minimize",
+      "aggregation_scope": "Market excursion, distinct from pairwise MAE",
+      "fixture_refs": [
+        "FIX-011"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "time-to-mfe",
+      "revision": 1,
+      "name": "Time to first MFE",
+      "category": "market_impact",
+      "perspective_ref": "market_evaluation",
+      "method_ref": "market-impact",
+      "formula": "min{j:G_j=MFE}, including j=0",
+      "unit": "bars",
+      "optimization_direction": "diagnostic",
+      "aggregation_scope": "G_0=0; complete path",
+      "fixture_refs": [
+        "FIX-011"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "positive-persistence",
+      "revision": 1,
+      "name": "Positive persistence",
+      "category": "market_impact",
+      "perspective_ref": "market_evaluation",
+      "method_ref": "market-impact",
+      "formula": "count(j=1..h:G_j>0)/h",
+      "unit": "ratio",
+      "optimization_direction": "diagnostic",
+      "aggregation_scope": "Complete positive horizon",
+      "fixture_refs": [
+        "FIX-011"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "directional-excess",
+      "revision": 1,
+      "name": "Directional benchmark excess",
+      "category": "market_impact",
+      "perspective_ref": "market_evaluation",
+      "method_ref": "market-impact",
+      "formula": "s*(p_h/p_0-1-B_h)",
+      "unit": "ratio",
+      "optimization_direction": "maximize",
+      "aggregation_scope": "Benchmark aligned horizon and availability",
+      "fixture_refs": [
+        "FIX-011"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "net-return",
+      "revision": 1,
+      "name": "Net directional return",
+      "category": "market_impact",
+      "perspective_ref": "market_evaluation",
+      "method_ref": "market-impact",
+      "formula": "gross_return - total_cost_fraction",
+      "unit": "ratio",
+      "optimization_direction": "maximize",
+      "aggregation_scope": "Explicit execution and cost model",
+      "fixture_refs": [
+        "FIX-011"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "gross-hit-rate",
+      "revision": 1,
+      "name": "Gross hit rate",
+      "category": "market_effectiveness",
+      "perspective_ref": "market_evaluation",
+      "method_ref": "effectiveness-validation",
+      "formula": "count(gross_return>0)/N_trades",
+      "unit": "ratio",
+      "optimization_direction": "maximize",
+      "aggregation_scope": "Mature eligible trades; ties not wins",
+      "fixture_refs": [
+        "FIX-011"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "mean-net-return",
+      "revision": 1,
+      "name": "Mean net return per trade",
+      "category": "market_effectiveness",
+      "perspective_ref": "market_evaluation",
+      "method_ref": "effectiveness-validation",
+      "formula": "sum(net_return)/N_trades",
+      "unit": "ratio",
+      "optimization_direction": "maximize",
+      "aggregation_scope": "Equal trade weighting unless specified",
+      "fixture_refs": [
+        "FIX-016"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "net-per-opportunity",
+      "revision": 1,
+      "name": "Mean net return per eligible opportunity",
+      "category": "market_effectiveness",
+      "perspective_ref": "market_evaluation",
+      "method_ref": "effectiveness-validation",
+      "formula": "sum(net_return for executed trades)/N_eligible",
+      "unit": "ratio",
+      "optimization_direction": "maximize",
+      "aggregation_scope": "Abstentions zero by policy; missing outcomes not zero",
+      "fixture_refs": [
+        "FIX-016"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "trade-coverage",
+      "revision": 1,
+      "name": "Trade coverage",
+      "category": "market_effectiveness",
+      "perspective_ref": "market_evaluation",
+      "method_ref": "effectiveness-validation",
+      "formula": "N_executed/N_eligible",
+      "unit": "ratio",
+      "optimization_direction": "diagnostic",
+      "aggregation_scope": "Frozen eligibility and decision policy",
+      "fixture_refs": [
+        "FIX-016"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "profit-factor",
+      "revision": 1,
+      "name": "Gross profit factor",
+      "category": "market_effectiveness",
+      "perspective_ref": "market_evaluation",
+      "method_ref": "effectiveness-validation",
+      "formula": "sum(max(G,0))/sum(max(-G,0))",
+      "unit": "ratio",
+      "optimization_direction": "maximize",
+      "aggregation_scope": "Gross trade returns; zero loss denominator undefined with reason",
+      "fixture_refs": [
+        "FIX-011"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "matched-control-lift",
+      "revision": 1,
+      "name": "Matched control lift",
+      "category": "market_effectiveness",
+      "perspective_ref": "market_evaluation",
+      "method_ref": "effectiveness-validation",
+      "formula": "mean(pattern outcome)-mean(matched control outcome)",
+      "unit": "ratio",
+      "optimization_direction": "maximize",
+      "aggregation_scope": "Same outcome units and matching protocol; association not causation",
+      "fixture_refs": [
+        "FIX-012"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "conditional-lift-contrast",
+      "revision": 1,
+      "name": "Conditional lift contrast",
+      "category": "market_effectiveness",
+      "perspective_ref": "market_evaluation",
+      "method_ref": "effectiveness-validation",
+      "formula": "lift_E-lift_N",
+      "unit": "ratio",
+      "optimization_direction": "diagnostic",
+      "aggregation_scope": "Known event E and verified absence N; unknown separate",
+      "fixture_refs": [
+        "FIX-012"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "pair-coverage",
+      "revision": 1,
+      "name": "Resolved pair coverage",
+      "category": "organization",
+      "perspective_ref": "group_filtering",
+      "method_ref": "mountain-echo",
+      "formula": "(N_evaluated_pass+N_evaluated_reject+N_certified_excluded)/N_universe",
+      "unit": "ratio",
+      "optimization_direction": "maximize",
+      "aggregation_scope": "Disjoint pair ledger; heuristic exclusions not resolved",
+      "fixture_refs": [
+        "FIX-014"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "unresolved-rate",
+      "revision": 1,
+      "name": "Unresolved pair rate",
+      "category": "organization",
+      "perspective_ref": "group_filtering",
+      "method_ref": "mountain-echo",
+      "formula": "N_unresolved/N_universe",
+      "unit": "ratio",
+      "optimization_direction": "minimize",
+      "aggregation_scope": "Unvisited and heuristic-excluded reported separately",
+      "fixture_refs": [
+        "FIX-014"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "group-pruning-leverage",
+      "revision": 1,
+      "name": "Group pruning leverage",
+      "category": "organization",
+      "perspective_ref": "group_filtering",
+      "method_ref": "mountain-echo",
+      "formula": "N_distinct_certified_pairs/N_certificates",
+      "unit": "pairs/certificate",
+      "optimization_direction": "diagnostic",
+      "aggregation_scope": "Current nonoverlapping certificate coverage",
+      "fixture_refs": [
+        "FIX-014"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "total-cost",
+      "revision": 1,
+      "name": "Total computation cost",
+      "category": "computational_economics",
+      "perspective_ref": "pipeline",
+      "method_ref": "three-phase-fiu",
+      "formula": "sum(stage costs)+index_build+maintenance+validation+coordination",
+      "unit": "declared cost units",
+      "optimization_direction": "minimize",
+      "aggregation_scope": "Common accounting boundary; no double counting",
+      "fixture_refs": [
+        "FIX-009"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "cost-reduction",
+      "revision": 1,
+      "name": "Relative cost reduction",
+      "category": "computational_economics",
+      "perspective_ref": "pipeline",
+      "method_ref": "three-phase-fiu",
+      "formula": "1-C_new/C_baseline",
+      "unit": "ratio",
+      "optimization_direction": "maximize",
+      "aggregation_scope": "Equivalent qualified output and coverage; include overhead",
+      "fixture_refs": [
+        "FIX-009"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "fine-call-reduction",
+      "revision": 1,
+      "name": "Fine matching call reduction",
+      "category": "computational_economics",
+      "perspective_ref": "pipeline",
+      "method_ref": "three-phase-fiu",
+      "formula": "1-N_fine_new/N_fine_baseline",
+      "unit": "ratio",
+      "optimization_direction": "maximize",
+      "aggregation_scope": "Same universe and qualification contract",
+      "fixture_refs": [
+        "FIX-015"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "wall-clock-latency",
+      "revision": 1,
+      "name": "End-to-end latency",
+      "category": "computational_economics",
+      "perspective_ref": "pipeline",
+      "method_ref": "three-phase-fiu",
+      "formula": "finish_time-start_time",
+      "unit": "seconds",
+      "optimization_direction": "minimize",
+      "aggregation_scope": "Declare hardware, concurrency, cache state and workload",
+      "fixture_refs": [],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "reuse-rate",
+      "revision": 1,
+      "name": "Qualified pair reuse rate",
+      "category": "historical_reuse",
+      "perspective_ref": "organization",
+      "method_ref": "dependency-aware-reuse",
+      "formula": "N_reused_valid/N_required",
+      "unit": "ratio",
+      "optimization_direction": "maximize",
+      "aggregation_scope": "Current task pair universe; exact or requalified reuse only",
+      "fixture_refs": [
+        "FIX-015"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "recomputation-rate",
+      "revision": 1,
+      "name": "Pair recomputation rate",
+      "category": "historical_reuse",
+      "perspective_ref": "organization",
+      "method_ref": "dependency-aware-reuse",
+      "formula": "N_recomputed/N_required",
+      "unit": "ratio",
+      "optimization_direction": "diagnostic",
+      "aggregation_scope": "Distinct pair IDs; new pairs separately counted",
+      "fixture_refs": [
+        "FIX-015"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "reuse-consistency",
+      "revision": 1,
+      "name": "Reuse consistency",
+      "category": "historical_reuse",
+      "perspective_ref": "organization",
+      "method_ref": "dependency-aware-reuse",
+      "formula": "N_equal_to_fresh/N_compared",
+      "unit": "ratio",
+      "optimization_direction": "maximize",
+      "aggregation_scope": "Same frozen contract and declared numerical tolerance",
+      "fixture_refs": [
+        "FIX-015"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "complexity-adjusted-gain",
+      "revision": 1,
+      "name": "Complexity adjusted development gain",
+      "category": "method_learning",
+      "perspective_ref": "method_learning",
+      "method_ref": "method-qualification",
+      "formula": "L_parent-L_child-lambda*delta_K",
+      "unit": "declared loss units",
+      "optimization_direction": "maximize",
+      "aggregation_scope": "Common loss, development data only; independent validation required",
+      "fixture_refs": [
+        "FIX-012"
+      ],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "independent-gain",
+      "revision": 1,
+      "name": "Independent validation gain",
+      "category": "method_learning",
+      "perspective_ref": "method_learning",
+      "method_ref": "method-qualification",
+      "formula": "loss_baseline-loss_candidate",
+      "unit": "declared loss units",
+      "optimization_direction": "maximize",
+      "aggregation_scope": "Frozen methods and held-out data; report uncertainty",
+      "fixture_refs": [],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "promotion-rate",
+      "revision": 1,
+      "name": "Method promotion rate",
+      "category": "method_learning",
+      "perspective_ref": "method_learning",
+      "method_ref": "method-qualification",
+      "formula": "N_independently_qualified/N_proposals_evaluated",
+      "unit": "ratio",
+      "optimization_direction": "diagnostic",
+      "aggregation_scope": "Deduplicated proposals; not an optimization target",
+      "fixture_refs": [],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    },
+    {
+      "metric_id": "distillation-net-savings",
+      "revision": 1,
+      "name": "Distillation net savings",
+      "category": "method_learning",
+      "perspective_ref": "method_learning",
+      "method_ref": "method-qualification",
+      "formula": "N*(c0-c1)-(P+V+M)",
+      "unit": "declared cost units",
+      "optimization_direction": "maximize",
+      "aggregation_scope": "Equivalent qualified outputs; proposal, validation and maintenance costs",
+      "fixture_refs": [],
+      "status": "PROPOSED",
+      "undefined_policy": "Return null with UNRESOLVED or NOT_APPLICABLE reason; never substitute zero. Report eligible denominator and missing coverage.",
+      "qualification": "Definition only; no empirical validation or production threshold implied."
+    }
+  ],
+  "measurement_record_template": {
+    "metric_id": null,
+    "metric_revision": 1,
+    "value": null,
+    "status": "UNRESOLVED",
+    "reason": null,
+    "numerator": null,
+    "denominator": null,
+    "eligible_count": null,
+    "missing_count": null,
+    "contract_digest": null,
+    "method_revision": null,
+    "perspective_revision": null,
+    "universe_ref": null,
+    "evidence_cutoff": null,
+    "partition": null,
+    "uncertainty_interval": null,
+    "provenance_refs": []
+  },
+  "canonical_checks": {
+    "origin": "synthetic arithmetic checks",
+    "half_magnitude": {
+      "numerator": 22,
+      "denominator": 3
+    },
+    "half_magnitude_distance": {
+      "numerator": 0,
+      "denominator": 1
+    },
+    "pairwise_mae": {
+      "numerator": 2,
+      "denominator": 3
+    },
+    "split_frame_bound": {
+      "numerator": 2,
+      "denominator": 3
+    },
+    "root_similarity": {
+      "numerator": 4,
+      "denominator": 5
+    },
+    "pair_coverage_from_fixture_counts": {
+      "numerator": 7,
+      "denominator": 8
+    },
+    "reuse_rate_from_fixture_counts": {
+      "numerator": 4,
+      "denominator": 5
+    },
+    "gross_return_116_to_118": {
+      "numerator": 1,
+      "denominator": 58
+    }
+  },
+  "validation_records": [],
+  "limitations": [
+    "Metric IDs and formulas are initial design choices.",
+    "Fixture references identify relevant examples, not proof that every metric is exercised there.",
+    "No production implementation, empirical performance, or independent market validation is asserted.",
+    "Existing registries are unchanged; reciprocal bindings and full schema validation remain release tasks."
+  ]
+}

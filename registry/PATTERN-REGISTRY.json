@@ -1,0 +1,400 @@
+{
+  "registry_id": "MCPMA-2027-PATTERN-REGISTRY",
+  "schema_version": "0.1.0",
+  "release_version": "0.1.0",
+  "language": "en",
+  "status": "RESEARCH_FIXTURES_ONLY",
+  "description": "Versioned target pattern definitions and proposed family organization. Not a trading signal catalog. Occurrences and outcome evidence are separate records.",
+  "id_policy": {
+    "pattern_key": [
+      "pattern_id",
+      "revision"
+    ],
+    "immutable_revisions": true,
+    "references": "Local IDs resolve within this registry; cross-registry bindings are deferred until companion registries are reconciled.",
+    "unknown_values": "null means unknown or not assigned; never numeric zero by default"
+  },
+  "contracts": [
+    {
+      "contract_id": "PC-001",
+      "revision": 1,
+      "scope": "L1 aligned synthetic fixture",
+      "observation": {
+        "price_unit": "synthetic_price_unit",
+        "time_unit": "second",
+        "sampling_interval_seconds": 60,
+        "missing_policy": "UNRESOLVED",
+        "availability": "All fixture members available at cutoff 300; not a live decision protocol"
+      },
+      "event_language": {
+        "alphabet": [
+          "P",
+          "V",
+          "C",
+          "F"
+        ],
+        "extraction": "strict interior local extrema",
+        "minimum_local_prominence": 1,
+        "cliffs_enabled": false,
+        "endpoint_policy": "UNCONFIRMED",
+        "dynamic_filler_enabled": false
+      },
+      "frame": {
+        "membership": "MANUALLY_DESIGNATED_ALL_SIX_MEMBERS",
+        "anchor_included": true,
+        "weighting": "EQUAL",
+        "y_reference": "RAW_ANCHOR_DELTA",
+        "x_reference": "ANCHOR_RELATIVE_SECONDS",
+        "half_magnitude": "anchor_price_minus_mean_member_price"
+      },
+      "matching": {
+        "correspondence": "FIXED_ONE_TO_ONE",
+        "event_sequence_gate": "EXACT",
+        "geometry_scale": 2,
+        "weights": {
+          "event": 0.2,
+          "geometry": 0.6,
+          "temporal": 0.2
+        },
+        "geometry_score": "max(0,1-MAE/geometry_scale)",
+        "acceptance_threshold": 0.85,
+        "acceptance_operator": ">=",
+        "half_magnitude_tolerance": 2,
+        "phase2_exclusion": "distance > tolerance AND certified root score upper bound < acceptance threshold",
+        "unresolved_policy": "FORWARD_OR_REPORT_UNRESOLVED"
+      },
+      "method_registry_bindings": null,
+      "perspective_registry_bindings": null,
+      "control_plane_registry_bindings": null
+    }
+  ],
+  "families": [
+    {
+      "family_id": "FAM-001",
+      "revision": 1,
+      "name": "Synthetic rising oscillation research family",
+      "status": "PROPOSED",
+      "member_pattern_ids": [
+        "PAT-001",
+        "PAT-002"
+      ],
+      "relationship": "SHARED_RESEARCH_FAMILY_NOT_EQUIVALENCE",
+      "parent_family_id": null,
+      "qualification": "NOT_EVALUATED"
+    }
+  ],
+  "patterns": [
+    {
+      "pattern_id": "PAT-001",
+      "revision": 1,
+      "name": "Canonical rising oscillation",
+      "family_id": "FAM-001",
+      "parent_pattern_id": null,
+      "origin": "SYNTHETIC_AUTHORED_FIXTURE",
+      "lifecycle": "PROPOSED",
+      "contract_id": "PC-001",
+      "prototype": {
+        "prices": [
+          100,
+          110,
+          103,
+          112,
+          106,
+          115
+        ],
+        "time_offsets_seconds": [
+          0,
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "events": [
+          {
+            "member_index": 1,
+            "type": "P",
+            "confirmation_member_index": 2
+          },
+          {
+            "member_index": 2,
+            "type": "V",
+            "confirmation_member_index": 3
+          },
+          {
+            "member_index": 3,
+            "type": "P",
+            "confirmation_member_index": 4
+          },
+          {
+            "member_index": 4,
+            "type": "V",
+            "confirmation_member_index": 5
+          }
+        ],
+        "event_sequence": [
+          "P",
+          "V",
+          "P",
+          "V"
+        ],
+        "adjacent_event_deltas": [
+          null,
+          -7,
+          9,
+          -6
+        ],
+        "anchor": {
+          "member_index": 5,
+          "role": "TERMINAL_TRIGGER",
+          "status": "DESIGNATED_FIXTURE"
+        },
+        "frame_member_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "anchor_deltas": [
+          -15,
+          -5,
+          -12,
+          -3,
+          -9,
+          0
+        ],
+        "half_magnitude": {
+          "numerator": 22,
+          "denominator": 3
+        }
+      },
+      "qualification": {
+        "fixture_check": "CHECKED",
+        "structural_generalization": "NOT_EVALUATED",
+        "market_effectiveness": "NOT_EVALUATED",
+        "active_for_trading": false
+      },
+      "evidence_refs": [
+        "../examples/EX-007-Half-Magnitude-Collision-and-False-Rejection-Lab.md"
+      ],
+      "context_branch_ids": []
+    },
+    {
+      "pattern_id": "PAT-002",
+      "revision": 1,
+      "name": "Half-magnitude collision prototype",
+      "family_id": "FAM-001",
+      "parent_pattern_id": null,
+      "origin": "SYNTHETIC_AUTHORED_FIXTURE",
+      "lifecycle": "PROPOSED",
+      "contract_id": "PC-001",
+      "prototype": {
+        "prices": [
+          100,
+          112,
+          101,
+          112,
+          106,
+          115
+        ],
+        "time_offsets_seconds": [
+          0,
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "events": [
+          {
+            "member_index": 1,
+            "type": "P",
+            "confirmation_member_index": 2
+          },
+          {
+            "member_index": 2,
+            "type": "V",
+            "confirmation_member_index": 3
+          },
+          {
+            "member_index": 3,
+            "type": "P",
+            "confirmation_member_index": 4
+          },
+          {
+            "member_index": 4,
+            "type": "V",
+            "confirmation_member_index": 5
+          }
+        ],
+        "event_sequence": [
+          "P",
+          "V",
+          "P",
+          "V"
+        ],
+        "adjacent_event_deltas": [
+          null,
+          -11,
+          11,
+          -6
+        ],
+        "anchor": {
+          "member_index": 5,
+          "role": "TERMINAL_TRIGGER",
+          "status": "DESIGNATED_FIXTURE"
+        },
+        "frame_member_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "anchor_deltas": [
+          -15,
+          -3,
+          -14,
+          -3,
+          -9,
+          0
+        ],
+        "half_magnitude": {
+          "numerator": 22,
+          "denominator": 3
+        }
+      },
+      "qualification": {
+        "fixture_check": "CHECKED",
+        "structural_generalization": "NOT_EVALUATED",
+        "market_effectiveness": "NOT_EVALUATED",
+        "active_for_trading": false
+      },
+      "evidence_refs": [
+        "../examples/EX-007-Half-Magnitude-Collision-and-False-Rejection-Lab.md"
+      ],
+      "context_branch_ids": []
+    }
+  ],
+  "relationships": [
+    {
+      "source_pattern_id": "PAT-001",
+      "target_pattern_id": "PAT-002",
+      "type": "DESCRIPTOR_COLLISION",
+      "status": "FIXTURE_VERIFIED",
+      "half_magnitude_distance": 0,
+      "pairwise_mae": {
+        "numerator": 2,
+        "denominator": 3
+      },
+      "root_similarity": 0.8,
+      "same_pattern_under_PC_001": false
+    }
+  ],
+  "conditional_branch_proposals": [
+    {
+      "branch_id": "BR-001",
+      "base_pattern_id": "PAT-001",
+      "status": "PROPOSED",
+      "branch_kind": "CONTEXTUAL",
+      "conditions": [
+        {
+          "condition_id": "N",
+          "meaning": "Verified absence of specified scheduled event within declared horizon"
+        },
+        {
+          "condition_id": "E",
+          "meaning": "Specified scheduled event known at decision cutoff within declared horizon"
+        },
+        {
+          "condition_id": "U",
+          "meaning": "Unknown event status; abstain from branch assignment"
+        }
+      ],
+      "child_pattern_ids": [],
+      "promotion_requires": [
+        "point-in-time context evidence",
+        "minimum support specified before evaluation",
+        "independent temporal validation",
+        "complexity-adjusted improvement",
+        "human approval"
+      ],
+      "evidence_refs": [
+        "../examples/EX-012-Event-Interference-and-Pattern-Branching-Lab.md"
+      ]
+    }
+  ],
+  "discovery_candidates": [],
+  "occurrences": [],
+  "market_evidence": [],
+  "lifecycle_policy": {
+    "states": [
+      "PROPOSED",
+      "DEVELOPMENT_QUALIFIED",
+      "INDEPENDENTLY_VALIDATED",
+      "ACTIVE",
+      "RETIRED",
+      "REVISED"
+    ],
+    "promotion_requires_independent_evidence": true,
+    "structural_and_market_qualification_separate": true,
+    "synthetic_fixtures_not_market_evidence": true,
+    "revision_invalidates_dependent_qualification": true
+  },
+  "record_templates": {
+    "occurrence": {
+      "occurrence_id": null,
+      "pattern_id": null,
+      "pattern_revision": null,
+      "curve_id": null,
+      "curve_revision": null,
+      "window_start": null,
+      "window_end_exclusive": null,
+      "anchor_time": null,
+      "confirmation_time": null,
+      "decision_available_at": null,
+      "contract_id": null,
+      "correspondence_ref": null,
+      "score": null,
+      "qualification": "UNRESOLVED",
+      "evidence_refs": []
+    },
+    "discovery_candidate": {
+      "candidate_id": null,
+      "source_occurrence_ids": [],
+      "residual_refs": [],
+      "proposal_method_ref": null,
+      "prototype_ref": null,
+      "status": "PROPOSED",
+      "validation_refs": []
+    },
+    "market_evidence": {
+      "evidence_id": null,
+      "pattern_id": null,
+      "pattern_revision": null,
+      "evaluation_protocol_ref": null,
+      "dataset_revision": null,
+      "partition": null,
+      "decision_cutoff": null,
+      "outcome_available_at": null,
+      "metrics": null,
+      "status": "NOT_EVALUATED"
+    }
+  },
+  "related_documents": [
+    "../papers/MCPMA-002-Market-Curve-Patterns-Occurrences-and-Research-Objectives.md",
+    "../specs/SPEC-003-Target-Pattern-and-Occurrence-Data-Model.md",
+    "../specs/SPEC-012-Multi-Pattern-Multi-Curve-and-Event-Interference.md",
+    "../extensions/EXT-008-From-Known-Pattern-Search-to-Endogenous-Pattern-Discovery.md"
+  ],
+  "companion_registries": [
+    "METHOD-REGISTRY.json",
+    "PERSPECTIVE-REGISTRY.json",
+    "CONTROL-PLANE-DEFAULTS.json",
+    "CANONICAL-EXAMPLE-DATA.json",
+    "METRIC-REGISTRY.json"
+  ]
+}

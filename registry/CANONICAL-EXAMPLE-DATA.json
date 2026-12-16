@@ -1,0 +1,1473 @@
+{
+  "registry_id": "MCPMA-2027-CANONICAL-EXAMPLE-DATA",
+  "schema_version": "0.1.0",
+  "release_version": "0.1.0",
+  "language": "en",
+  "status": "RESEARCH_FIXTURES_ONLY",
+  "description": "Selected regression fixtures from all sixteen examples. Not a replacement for full example protocols or empirical market evidence.",
+  "contract_ref": {
+    "file": "PATTERN-REGISTRY.json",
+    "contract_id": "PC-001",
+    "revision": 1
+  },
+  "conventions": {
+    "rational_encoding": "numerator/denominator exact rational; decimal values are authored literals",
+    "curve_refs": "T/A/B/C/D/E resolve in curves; local window IDs are scoped to fixture",
+    "time_offsets_seconds": [
+      0,
+      60,
+      120,
+      180,
+      240,
+      300
+    ],
+    "availability_cutoff_seconds": 300,
+    "price_unit": "synthetic_price_unit",
+    "null": "unknown or unavailable, never zero",
+    "frame_membership": "manually designated; not identical to detected VIPs",
+    "score": "canonical geometry-only residual with event and temporal scores fixed to one for aligned comparisons; reference scores for phase-1 rejects are diagnostic only"
+  },
+  "curves": {
+    "T": {
+      "prices": [
+        100,
+        110,
+        103,
+        112,
+        106,
+        115
+      ],
+      "event_sequence": "PVPV",
+      "anchor_index": 5,
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "half_magnitude": {
+        "numerator": 22,
+        "denominator": 3
+      },
+      "adjacent_sample_deltas": [
+        null,
+        10,
+        -7,
+        9,
+        -6,
+        9
+      ],
+      "anchor_deltas": [
+        -15,
+        -5,
+        -12,
+        -3,
+        -9,
+        0
+      ]
+    },
+    "A": {
+      "prices": [
+        120,
+        130,
+        123,
+        132,
+        126,
+        135
+      ],
+      "event_sequence": "PVPV",
+      "anchor_index": 5,
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "half_magnitude": {
+        "numerator": 22,
+        "denominator": 3
+      },
+      "adjacent_sample_deltas": [
+        null,
+        10,
+        -7,
+        9,
+        -6,
+        9
+      ],
+      "anchor_deltas": [
+        -15,
+        -5,
+        -12,
+        -3,
+        -9,
+        0
+      ]
+    },
+    "B": {
+      "prices": [
+        100,
+        112,
+        101,
+        112,
+        106,
+        115
+      ],
+      "event_sequence": "PVPV",
+      "anchor_index": 5,
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "half_magnitude": {
+        "numerator": 22,
+        "denominator": 3
+      },
+      "adjacent_sample_deltas": [
+        null,
+        12,
+        -11,
+        11,
+        -6,
+        9
+      ],
+      "anchor_deltas": [
+        -15,
+        -3,
+        -14,
+        -3,
+        -9,
+        0
+      ]
+    },
+    "C": {
+      "prices": [
+        200,
+        220,
+        206,
+        224,
+        212,
+        230
+      ],
+      "event_sequence": "PVPV",
+      "anchor_index": 5,
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "half_magnitude": {
+        "numerator": 44,
+        "denominator": 3
+      },
+      "adjacent_sample_deltas": [
+        null,
+        20,
+        -14,
+        18,
+        -12,
+        18
+      ],
+      "anchor_deltas": [
+        -30,
+        -10,
+        -24,
+        -6,
+        -18,
+        0
+      ]
+    },
+    "D": {
+      "prices": [
+        100,
+        110,
+        112,
+        103,
+        106,
+        115
+      ],
+      "event_sequence": "PV",
+      "anchor_index": 5,
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "half_magnitude": {
+        "numerator": 22,
+        "denominator": 3
+      },
+      "adjacent_sample_deltas": [
+        null,
+        10,
+        2,
+        -9,
+        3,
+        9
+      ],
+      "anchor_deltas": [
+        -15,
+        -5,
+        -3,
+        -12,
+        -9,
+        0
+      ]
+    },
+    "E": {
+      "prices": [
+        100,
+        110,
+        104,
+        112,
+        107,
+        115
+      ],
+      "event_sequence": "PVPV",
+      "anchor_index": 5,
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "half_magnitude": {
+        "numerator": 7,
+        "denominator": 1
+      },
+      "adjacent_sample_deltas": [
+        null,
+        10,
+        -6,
+        8,
+        -5,
+        8
+      ],
+      "anchor_deltas": [
+        -15,
+        -5,
+        -11,
+        -3,
+        -8,
+        0
+      ]
+    }
+  },
+  "fixtures": [
+    {
+      "fixture_id": "FIX-001",
+      "revision": 1,
+      "title": "Basic cascade",
+      "source_ref": "../examples/EX-001-A-Simple-Market-Curve-Pattern-Walkthrough.md",
+      "origin": "SYNTHETIC_AUTHORED_FIXTURE",
+      "inputs": {
+        "target": "T",
+        "windows": {
+          "I": "T",
+          "A": "A",
+          "B": "B",
+          "C": "C",
+          "D": "D"
+        }
+      },
+      "expected": {
+        "stage_counts": [
+          5,
+          4,
+          3,
+          2
+        ],
+        "accepted": [
+          "I",
+          "A"
+        ]
+      }
+    },
+    {
+      "fixture_id": "FIX-002",
+      "revision": 1,
+      "title": "Strict extrema",
+      "source_ref": "../examples/EX-002-Peak-Valley-Cliff-and-Filler-Encoding-Lab.md",
+      "origin": "SYNTHETIC_AUTHORED_FIXTURE",
+      "inputs": {
+        "curve": "T",
+        "cliffs_enabled": false,
+        "minimum_prominence": 1
+      },
+      "expected": {
+        "indices": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "types": [
+          "P",
+          "V",
+          "P",
+          "V"
+        ],
+        "prominence": [
+          7,
+          7,
+          6,
+          6
+        ],
+        "event_deltas": [
+          null,
+          -7,
+          9,
+          -6
+        ]
+      }
+    },
+    {
+      "fixture_id": "FIX-003",
+      "revision": 1,
+      "title": "Reference transformation",
+      "source_ref": "../examples/EX-003-Two-Delta-Reference-Systems-Lab.md",
+      "origin": "SYNTHETIC_AUTHORED_FIXTURE",
+      "inputs": {
+        "curve": "T",
+        "anchor_index": 5
+      },
+      "expected": {
+        "prefix_deltas": [
+          0,
+          10,
+          3,
+          12,
+          6,
+          15
+        ],
+        "anchor_deltas": [
+          -15,
+          -5,
+          -12,
+          -3,
+          -9,
+          0
+        ],
+        "half_magnitude": {
+          "numerator": 22,
+          "denominator": 3
+        },
+        "anchor_excluded_h": {
+          "numerator": 44,
+          "denominator": 5
+        }
+      }
+    },
+    {
+      "fixture_id": "FIX-004",
+      "revision": 1,
+      "title": "Merge search",
+      "source_ref": "../examples/EX-004-Event-Sequence-Merge-Search-Lab.md",
+      "origin": "SYNTHETIC_AUTHORED_FIXTURE",
+      "inputs": {
+        "prices": [
+          110,
+          103,
+          104,
+          103.5,
+          112,
+          106,
+          115
+        ],
+        "original_words": [
+          "P",
+          "V",
+          "P",
+          "V",
+          "P",
+          "V",
+          "P"
+        ],
+        "prominence": [
+          7,
+          7,
+          0.5,
+          0.5,
+          6,
+          6,
+          9
+        ],
+        "target_words": [
+          "P",
+          "V",
+          "P",
+          "V",
+          "P"
+        ],
+        "time_offsets_seconds": [
+          0,
+          60,
+          120,
+          180,
+          240,
+          300,
+          360,
+          420
+        ],
+        "protected_indices": [
+          0,
+          6
+        ],
+        "threshold": 1,
+        "max_consecutive_fillers": 2,
+        "max_connecting_path_variation": 10
+      },
+      "expected": {
+        "matched_indices": [
+          0,
+          1,
+          4,
+          5,
+          6
+        ],
+        "skipped_indices": [
+          2,
+          3
+        ],
+        "effective_deltas": [
+          null,
+          -7,
+          9,
+          -6,
+          9
+        ],
+        "anchor_hypothesis_index": 6,
+        "window_half_open": [
+          0,
+          7
+        ]
+      }
+    },
+    {
+      "fixture_id": "FIX-005",
+      "revision": 1,
+      "title": "Dynamic filler policies",
+      "source_ref": "../examples/EX-005-Dynamic-Filler-Downgrade-Lab.md",
+      "origin": "SYNTHETIC_AUTHORED_FIXTURE",
+      "inputs": {
+        "prices": [
+          110,
+          103,
+          104,
+          103.5,
+          112,
+          106,
+          115
+        ],
+        "original_words": [
+          "P",
+          "V",
+          "P",
+          "V",
+          "P",
+          "V",
+          "P"
+        ],
+        "prominence": [
+          7,
+          7,
+          0.5,
+          0.5,
+          6,
+          6,
+          9
+        ],
+        "target_words": [
+          "P",
+          "V",
+          "P",
+          "V",
+          "P"
+        ],
+        "time_offsets_seconds": [
+          0,
+          60,
+          120,
+          180,
+          240,
+          300,
+          360,
+          420
+        ],
+        "protected_indices": [
+          0,
+          6
+        ],
+        "threshold": 1,
+        "max_consecutive_fillers": 2,
+        "max_connecting_path_variation": 10
+      },
+      "expected": {
+        "threshold_0_5_first_match": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "threshold_1_first_match": [
+          0,
+          1,
+          4,
+          5,
+          6
+        ],
+        "max_run_1": "REJECT",
+        "threshold_7": "REJECT"
+      }
+    },
+    {
+      "fixture_id": "FIX-006",
+      "revision": 1,
+      "title": "Anchor frame",
+      "source_ref": "../examples/EX-006-Triggering-Anchor-and-Half-Magnitude-Lab.md",
+      "origin": "SYNTHETIC_AUTHORED_FIXTURE",
+      "inputs": {
+        "curve": "T",
+        "frame_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "expected": {
+        "sum": 646,
+        "half_magnitude": {
+          "numerator": 22,
+          "denominator": 3
+        },
+        "anchor_excluded_h": {
+          "numerator": 44,
+          "denominator": 5
+        }
+      }
+    },
+    {
+      "fixture_id": "FIX-007",
+      "revision": 1,
+      "title": "Collision and false rejection",
+      "source_ref": "../examples/EX-007-Half-Magnitude-Collision-and-False-Rejection-Lab.md",
+      "origin": "SYNTHETIC_AUTHORED_FIXTURE",
+      "inputs": {
+        "target": "T",
+        "windows": [
+          "A",
+          "B",
+          "C"
+        ],
+        "near_boundary_prices": [
+          [
+            100.4,
+            110.4,
+            103.4,
+            112.4,
+            106.4,
+            115
+          ],
+          [
+            100.6,
+            110.6,
+            103.6,
+            112.6,
+            106.6,
+            115
+          ]
+        ],
+        "aggressive_tolerance": 0.25
+      },
+      "expected": {
+        "collision": {
+          "residual": [
+            0,
+            2,
+            -2,
+            0,
+            0,
+            0
+          ],
+          "half_magnitude_distance": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "mae": {
+            "numerator": 2,
+            "denominator": 3
+          },
+          "split_bound": {
+            "numerator": 2,
+            "denominator": 3
+          },
+          "reference_score": {
+            "numerator": 4,
+            "denominator": 5
+          },
+          "score_upper_bound": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "decision": "REJECT_P3"
+        },
+        "heuristic_recall": {
+          "numerator": 1,
+          "denominator": 3
+        },
+        "certified_recall": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "missing_first_h": {
+          "numerator": 29,
+          "denominator": 5
+        }
+      }
+    },
+    {
+      "fixture_id": "FIX-008",
+      "revision": 1,
+      "title": "Scoring tree",
+      "source_ref": "../examples/EX-008-Pairwise-Scoring-Tree-Fine-Matching-Lab.md",
+      "origin": "SYNTHETIC_AUTHORED_FIXTURE",
+      "inputs": {
+        "target": "T",
+        "candidate": "B"
+      },
+      "expected": {
+        "event_score": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "geometry_score": {
+          "numerator": 2,
+          "denominator": 3
+        },
+        "temporal_score": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "root_score": {
+          "numerator": 4,
+          "denominator": 5
+        }
+      }
+    },
+    {
+      "fixture_id": "FIX-009",
+      "revision": 1,
+      "title": "Full cascade",
+      "source_ref": "../examples/EX-009-End-to-End-Three-Phase-Search-Lab.md",
+      "origin": "SYNTHETIC_AUTHORED_FIXTURE",
+      "inputs": {
+        "target": "T",
+        "windows": {
+          "I": "T",
+          "A": "A",
+          "B": "B",
+          "C": "C",
+          "D": "D",
+          "E": "E"
+        }
+      },
+      "expected": {
+        "stage_counts": [
+          6,
+          5,
+          4,
+          3
+        ],
+        "accepted": [
+          "I",
+          "A",
+          "E"
+        ],
+        "comparisons": {
+          "I": {
+            "residual": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "half_magnitude_distance": {
+              "numerator": 0,
+              "denominator": 1
+            },
+            "mae": {
+              "numerator": 0,
+              "denominator": 1
+            },
+            "split_bound": {
+              "numerator": 0,
+              "denominator": 1
+            },
+            "reference_score": {
+              "numerator": 1,
+              "denominator": 1
+            },
+            "score_upper_bound": {
+              "numerator": 1,
+              "denominator": 1
+            },
+            "decision": "PASS"
+          },
+          "A": {
+            "residual": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "half_magnitude_distance": {
+              "numerator": 0,
+              "denominator": 1
+            },
+            "mae": {
+              "numerator": 0,
+              "denominator": 1
+            },
+            "split_bound": {
+              "numerator": 0,
+              "denominator": 1
+            },
+            "reference_score": {
+              "numerator": 1,
+              "denominator": 1
+            },
+            "score_upper_bound": {
+              "numerator": 1,
+              "denominator": 1
+            },
+            "decision": "PASS"
+          },
+          "B": {
+            "residual": [
+              0,
+              2,
+              -2,
+              0,
+              0,
+              0
+            ],
+            "half_magnitude_distance": {
+              "numerator": 0,
+              "denominator": 1
+            },
+            "mae": {
+              "numerator": 2,
+              "denominator": 3
+            },
+            "split_bound": {
+              "numerator": 2,
+              "denominator": 3
+            },
+            "reference_score": {
+              "numerator": 4,
+              "denominator": 5
+            },
+            "score_upper_bound": {
+              "numerator": 1,
+              "denominator": 1
+            },
+            "decision": "REJECT_P3"
+          },
+          "C": {
+            "residual": [
+              -15,
+              -5,
+              -12,
+              -3,
+              -9,
+              0
+            ],
+            "half_magnitude_distance": {
+              "numerator": 22,
+              "denominator": 3
+            },
+            "mae": {
+              "numerator": 22,
+              "denominator": 3
+            },
+            "split_bound": {
+              "numerator": 22,
+              "denominator": 3
+            },
+            "reference_score": {
+              "numerator": 2,
+              "denominator": 5
+            },
+            "score_upper_bound": {
+              "numerator": 2,
+              "denominator": 5
+            },
+            "decision": "SAFE_EXCLUDED"
+          },
+          "D": {
+            "residual": [
+              0,
+              0,
+              9,
+              -9,
+              0,
+              0
+            ],
+            "half_magnitude_distance": {
+              "numerator": 0,
+              "denominator": 1
+            },
+            "mae": {
+              "numerator": 3,
+              "denominator": 1
+            },
+            "split_bound": {
+              "numerator": 0,
+              "denominator": 1
+            },
+            "reference_score": {
+              "numerator": 2,
+              "denominator": 5
+            },
+            "score_upper_bound": {
+              "numerator": 1,
+              "denominator": 1
+            },
+            "decision": "REJECT_P1"
+          },
+          "E": {
+            "residual": [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            "half_magnitude_distance": {
+              "numerator": 1,
+              "denominator": 3
+            },
+            "mae": {
+              "numerator": 1,
+              "denominator": 3
+            },
+            "split_bound": {
+              "numerator": 1,
+              "denominator": 3
+            },
+            "reference_score": {
+              "numerator": 9,
+              "denominator": 10
+            },
+            "score_upper_bound": {
+              "numerator": 9,
+              "denominator": 10
+            },
+            "decision": "PASS"
+          }
+        }
+      }
+    },
+    {
+      "fixture_id": "FIX-010",
+      "revision": 1,
+      "title": "Multiple patterns and curves",
+      "source_ref": "../examples/EX-010-Multi-Pattern-Multi-Curve-Search-Lab.md",
+      "origin": "SYNTHETIC_AUTHORED_FIXTURE",
+      "inputs": {
+        "targets": {
+          "T1": "T",
+          "T2": "B"
+        },
+        "curves": {
+          "C1": {
+            "W1": "T",
+            "W2": "A"
+          },
+          "C2": {
+            "W3": "B",
+            "W4": "C"
+          },
+          "C3": {
+            "W5": "D",
+            "W6": "E"
+          }
+        }
+      },
+      "expected": {
+        "stage_counts": [
+          12,
+          10,
+          8,
+          4
+        ],
+        "accepted_pairs": [
+          [
+            "T1",
+            "W1"
+          ],
+          [
+            "T1",
+            "W2"
+          ],
+          [
+            "T1",
+            "W6"
+          ],
+          [
+            "T2",
+            "W3"
+          ]
+        ]
+      }
+    },
+    {
+      "fixture_id": "FIX-011",
+      "revision": 1,
+      "title": "Impact measurement",
+      "source_ref": "../examples/EX-011-Pattern-Impact-and-Effectiveness-Lab.md",
+      "origin": "SYNTHETIC_AUTHORED_FIXTURE",
+      "inputs": {
+        "entry_price": 116,
+        "path": [
+          116,
+          119,
+          113,
+          121,
+          118
+        ],
+        "direction": 1,
+        "cost_return": 0.002,
+        "benchmark_return": 0.01,
+        "horizon_bars": 4
+      },
+      "expected": {
+        "gross_return": {
+          "numerator": 1,
+          "denominator": 58
+        },
+        "mfe": {
+          "numerator": 5,
+          "denominator": 116
+        },
+        "mae": {
+          "numerator": 3,
+          "denominator": 116
+        },
+        "time_to_mfe_bars": 3,
+        "positive_persistence": {
+          "numerator": 3,
+          "denominator": 4
+        },
+        "net_return": {
+          "numerator": 221,
+          "denominator": 14500
+        }
+      }
+    },
+    {
+      "fixture_id": "FIX-012",
+      "revision": 1,
+      "title": "Contextual branching",
+      "source_ref": "../examples/EX-012-Event-Interference-and-Pattern-Branching-Lab.md",
+      "origin": "SYNTHETIC_AUTHORED_FIXTURE",
+      "inputs": {
+        "unit": "percentage_point",
+        "N": [
+          2,
+          1,
+          -0.5,
+          1.5
+        ],
+        "E": [
+          -2,
+          0.5,
+          -1,
+          -1.5
+        ],
+        "control_N": [
+          0.5,
+          0.5,
+          0,
+          0
+        ],
+        "control_E": [
+          -1,
+          0,
+          -0.5,
+          -0.5
+        ],
+        "cost": 0.2,
+        "penalty": 0.25
+      },
+      "expected": {
+        "parent_mse": 1.875,
+        "child_mse": 0.875,
+        "penalized_gain": 0.75,
+        "context_lifts": {
+          "N": 0.75,
+          "E": -0.5
+        },
+        "unknown_context": "ABSTAIN"
+      }
+    },
+    {
+      "fixture_id": "FIX-013",
+      "revision": 1,
+      "title": "Dual differential trees",
+      "source_ref": "../examples/EX-013-Dual-Differential-Tree-Construction-Lab.md",
+      "origin": "SYNTHETIC_AUTHORED_FIXTURE",
+      "inputs": {
+        "targets": {
+          "T1": "T",
+          "T2": "B",
+          "T3": "C",
+          "T4": [
+            200,
+            224,
+            202,
+            224,
+            212,
+            230
+          ]
+        },
+        "windows": {
+          "W1": "T",
+          "W2": "A",
+          "W3": "B",
+          "W4": "C",
+          "W5": "D",
+          "W6": "E",
+          "W7": [
+            200,
+            224,
+            202,
+            224,
+            212,
+            230
+          ],
+          "W8": null
+        }
+      },
+      "expected": {
+        "pair_count": 32,
+        "known_h_pairs": 28,
+        "unresolved_pairs": 4,
+        "illustrated_safe_region_pairs": 8,
+        "remaining_known_pairs": 20
+      }
+    },
+    {
+      "fixture_id": "FIX-014",
+      "revision": 1,
+      "title": "Mountain-Echo region search",
+      "source_ref": "../examples/EX-014-Mountain-Echo-Group-Level-Rejection-Lab.md",
+      "origin": "SYNTHETIC_AUTHORED_FIXTURE",
+      "inputs": {
+        "targets": {
+          "T1": [
+            100,
+            110,
+            103,
+            112,
+            106,
+            115
+          ],
+          "T2": [
+            100,
+            112,
+            101,
+            112,
+            106,
+            115
+          ],
+          "T3": [
+            200,
+            220,
+            206,
+            224,
+            212,
+            230
+          ],
+          "T4": [
+            200,
+            224,
+            202,
+            224,
+            212,
+            230
+          ]
+        },
+        "windows": {
+          "W1": [
+            100,
+            110,
+            103,
+            112,
+            106,
+            115
+          ],
+          "W2": [
+            120,
+            130,
+            123,
+            132,
+            126,
+            135
+          ],
+          "W3": [
+            100,
+            112,
+            101,
+            112,
+            106,
+            115
+          ],
+          "W4": [
+            200,
+            220,
+            206,
+            224,
+            212,
+            230
+          ],
+          "W5": [
+            140,
+            150,
+            143,
+            152,
+            146,
+            155
+          ],
+          "W6": [
+            100,
+            110,
+            104,
+            112,
+            107,
+            115
+          ],
+          "W7": [
+            200,
+            224,
+            202,
+            224,
+            212,
+            230
+          ],
+          "W8": null
+        },
+        "budget": 10000
+      },
+      "expected": {
+        "pair_count": 32,
+        "safe_excluded": 14,
+        "pass": 7,
+        "reject": 7,
+        "unresolved": 4
+      }
+    },
+    {
+      "fixture_id": "FIX-015",
+      "revision": 1,
+      "title": "Incremental reuse",
+      "source_ref": "../examples/EX-015-Incremental-Search-and-Method-Learning-Lab.md",
+      "origin": "SYNTHETIC_AUTHORED_FIXTURE",
+      "inputs": {
+        "targets": {
+          "T1": "T",
+          "T2": "B"
+        },
+        "initial_windows": {
+          "W1": "T",
+          "W2": "A",
+          "W3": "B",
+          "W4": "C"
+        },
+        "appended_window": {
+          "W5": "E"
+        }
+      },
+      "expected": {
+        "initial_pairs": 8,
+        "append_new_pairs": 2,
+        "append_reused_pairs": 8,
+        "correction_recomputed_pairs": 2,
+        "split_filter_fine_calls_before": 8,
+        "split_filter_fine_calls_after": 4
+      }
+    },
+    {
+      "fixture_id": "FIX-016",
+      "revision": 1,
+      "title": "Historical replay",
+      "source_ref": "../examples/EX-016-Historical-Market-Replay-and-Out-of-Sample-Lab.md",
+      "origin": "SYNTHETIC_AUTHORED_FIXTURE",
+      "inputs": {
+        "rows": [
+          {
+            "id": "D1",
+            "decision_bar": 5,
+            "context": "N",
+            "gross_percentage_points": 2.0,
+            "maturity_bar": 8,
+            "structural_score": 0.9
+          },
+          {
+            "id": "D2",
+            "decision_bar": 12,
+            "context": "N",
+            "gross_percentage_points": 1.0,
+            "maturity_bar": 15,
+            "structural_score": 0.9
+          },
+          {
+            "id": "D3",
+            "decision_bar": 20,
+            "context": "E",
+            "gross_percentage_points": -2.0,
+            "maturity_bar": 23,
+            "structural_score": 0.9
+          },
+          {
+            "id": "D4",
+            "decision_bar": 28,
+            "context": "E",
+            "gross_percentage_points": -1.0,
+            "maturity_bar": 31,
+            "structural_score": 0.9
+          },
+          {
+            "id": "DX",
+            "decision_bar": 38,
+            "context": "N",
+            "gross_percentage_points": 3.0,
+            "maturity_bar": 41,
+            "structural_score": 0.9
+          },
+          {
+            "id": "V1",
+            "decision_bar": 45,
+            "context": "N",
+            "gross_percentage_points": 1.0,
+            "maturity_bar": 48,
+            "structural_score": 0.9
+          },
+          {
+            "id": "V2",
+            "decision_bar": 51,
+            "context": "N",
+            "gross_percentage_points": 0.5,
+            "maturity_bar": 54,
+            "structural_score": 0.9
+          },
+          {
+            "id": "V3",
+            "decision_bar": 58,
+            "context": "E",
+            "gross_percentage_points": -1.0,
+            "maturity_bar": 61,
+            "structural_score": 0.9
+          },
+          {
+            "id": "V4",
+            "decision_bar": 63,
+            "context": "E",
+            "gross_percentage_points": -0.5,
+            "maturity_bar": 66,
+            "structural_score": 0.9
+          },
+          {
+            "id": "T1",
+            "decision_bar": 75,
+            "context": "N",
+            "gross_percentage_points": 1.5,
+            "maturity_bar": 78,
+            "structural_score": 0.9
+          },
+          {
+            "id": "T2",
+            "decision_bar": 81,
+            "context": "N",
+            "gross_percentage_points": -0.5,
+            "maturity_bar": 84,
+            "structural_score": 0.9
+          },
+          {
+            "id": "T3",
+            "decision_bar": 87,
+            "context": "E",
+            "gross_percentage_points": -2.0,
+            "maturity_bar": 90,
+            "structural_score": 0.9
+          },
+          {
+            "id": "T4",
+            "decision_bar": 93,
+            "context": "E",
+            "gross_percentage_points": 1.0,
+            "maturity_bar": 96,
+            "structural_score": 0.9
+          },
+          {
+            "id": "T5",
+            "decision_bar": 95,
+            "context": "U",
+            "gross_percentage_points": 0.8,
+            "maturity_bar": 98,
+            "structural_score": 0.9
+          },
+          {
+            "id": "TX",
+            "decision_bar": 98,
+            "context": "N",
+            "gross_percentage_points": 4.0,
+            "maturity_bar": 101,
+            "structural_score": 0.9
+          }
+        ],
+        "partitions": [
+          [
+            0,
+            40
+          ],
+          [
+            40,
+            70
+          ],
+          [
+            70,
+            100
+          ]
+        ],
+        "embargo_bars": 2,
+        "cost_percentage_points": 0.2
+      },
+      "expected": {
+        "purged": [
+          "DX",
+          "TX"
+        ],
+        "eligible_counts": [
+          4,
+          4,
+          5
+        ],
+        "M0_net_per_opportunity": [
+          -0.2,
+          -0.2,
+          -0.04
+        ],
+        "M1_net_per_opportunity": [
+          0.65,
+          0.275,
+          0.12
+        ],
+        "test_M1_coverage": 0.4
+      }
+    }
+  ],
+  "reference_execution_checks": [
+    {
+      "example": 1,
+      "status": "SOURCE_REFERENCE_BLOCK_EXECUTED"
+    },
+    {
+      "example": 2,
+      "status": "SOURCE_REFERENCE_BLOCK_EXECUTED"
+    },
+    {
+      "example": 3,
+      "status": "SOURCE_REFERENCE_BLOCK_EXECUTED"
+    },
+    {
+      "example": 4,
+      "status": "SOURCE_REFERENCE_BLOCK_EXECUTED"
+    },
+    {
+      "example": 5,
+      "status": "SOURCE_REFERENCE_BLOCK_EXECUTED"
+    },
+    {
+      "example": 6,
+      "status": "SOURCE_REFERENCE_BLOCK_EXECUTED"
+    },
+    {
+      "example": 7,
+      "status": "SOURCE_REFERENCE_BLOCK_EXECUTED"
+    },
+    {
+      "example": 8,
+      "status": "SOURCE_REFERENCE_BLOCK_EXECUTED"
+    },
+    {
+      "example": 9,
+      "status": "SOURCE_REFERENCE_BLOCK_EXECUTED"
+    },
+    {
+      "example": 10,
+      "status": "SOURCE_REFERENCE_BLOCK_EXECUTED"
+    },
+    {
+      "example": 11,
+      "status": "SOURCE_REFERENCE_BLOCK_EXECUTED"
+    },
+    {
+      "example": 12,
+      "status": "SOURCE_REFERENCE_BLOCK_EXECUTED"
+    },
+    {
+      "example": 13,
+      "status": "SOURCE_REFERENCE_BLOCK_EXECUTED"
+    },
+    {
+      "example": 14,
+      "status": "SOURCE_REFERENCE_BLOCK_EXECUTED"
+    },
+    {
+      "example": 15,
+      "status": "SOURCE_REFERENCE_BLOCK_EXECUTED"
+    },
+    {
+      "example": 16,
+      "status": "SOURCE_REFERENCE_BLOCK_EXECUTED"
+    }
+  ],
+  "limitations": [
+    "Selected fixture coverage, not exhaustive extraction of every example or extension.",
+    "Reference block execution is not independent validation.",
+    "No actual market observations, performance measurements or trading qualification."
+  ],
+  "companion_registries": [
+    "PATTERN-REGISTRY.json",
+    "METHOD-REGISTRY.json",
+    "PERSPECTIVE-REGISTRY.json",
+    "CONTROL-PLANE-DEFAULTS.json",
+    "METRIC-REGISTRY.json"
+  ]
+}

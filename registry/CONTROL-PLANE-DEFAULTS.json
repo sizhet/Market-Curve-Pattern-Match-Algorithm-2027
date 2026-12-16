@@ -1,0 +1,758 @@
+{
+  "registry_id": "MCPMA-2027-CONTROL-PLANE-DEFAULTS",
+  "schema_version": "1.0.0",
+  "release_version": "0.1.0",
+  "language": "en",
+  "status": "PROPOSED",
+  "description": "Research defaults and declarative constraints; not an executable JSON Schema or production configuration.",
+  "contract_ref": {
+    "file": "PATTERN-REGISTRY.json",
+    "contract_id": "PC-001",
+    "revision": 1
+  },
+  "settings": {
+    "minimum_local_prominence": {
+      "default": 1,
+      "type": "number",
+      "scope": "preparation",
+      "constraint": "finite >= 0",
+      "invalidates": [
+        "events",
+        "event_words",
+        "index"
+      ],
+      "unit": null
+    },
+    "cliffs_enabled": {
+      "default": false,
+      "type": "boolean",
+      "scope": "preparation",
+      "constraint": "cliff contract required when true",
+      "invalidates": [
+        "events",
+        "event_words",
+        "index"
+      ],
+      "unit": null
+    },
+    "endpoint_policy": {
+      "default": "UNCONFIRMED",
+      "type": "enum",
+      "scope": "preparation",
+      "constraint": "UNCONFIRMED in PC-001",
+      "invalidates": [
+        "events"
+      ],
+      "unit": null
+    },
+    "sampling_interval_seconds": {
+      "default": 60,
+      "type": "integer",
+      "scope": "preparation",
+      "constraint": "positive; fixture only",
+      "invalidates": [
+        "observations",
+        "events"
+      ],
+      "unit": "second"
+    },
+    "missing_policy": {
+      "default": "UNRESOLVED",
+      "type": "enum",
+      "scope": "preparation",
+      "constraint": "never silently interpolate or bridge gaps",
+      "invalidates": [
+        "segments",
+        "events"
+      ],
+      "unit": null
+    },
+    "dynamic_filler_enabled": {
+      "default": false,
+      "type": "boolean",
+      "scope": "event_sequence_localization",
+      "constraint": "requires qualified plugin when true",
+      "invalidates": [
+        "effective_sequence"
+      ],
+      "unit": null
+    },
+    "filler_threshold": {
+      "default": 1,
+      "type": "number",
+      "scope": "event_sequence_localization",
+      "constraint": "finite nonnegative; threshold strictly below; budgets inclusive",
+      "invalidates": [
+        "effective_sequence",
+        "candidate_windows"
+      ],
+      "unit": "synthetic_price_unit"
+    },
+    "max_consecutive_fillers": {
+      "default": 2,
+      "type": "integer",
+      "scope": "event_sequence_localization",
+      "constraint": "finite nonnegative; threshold strictly below; budgets inclusive",
+      "invalidates": [
+        "effective_sequence",
+        "candidate_windows"
+      ],
+      "unit": "event"
+    },
+    "max_total_fillers": {
+      "default": 4,
+      "type": "integer",
+      "scope": "event_sequence_localization",
+      "constraint": "finite nonnegative; threshold strictly below; budgets inclusive",
+      "invalidates": [
+        "effective_sequence",
+        "candidate_windows"
+      ],
+      "unit": "event"
+    },
+    "max_skipped_span_seconds": {
+      "default": 120,
+      "type": "integer",
+      "scope": "event_sequence_localization",
+      "constraint": "finite nonnegative; threshold strictly below; budgets inclusive",
+      "invalidates": [
+        "effective_sequence",
+        "candidate_windows"
+      ],
+      "unit": "second"
+    },
+    "max_connecting_path_variation": {
+      "default": 10,
+      "type": "number",
+      "scope": "event_sequence_localization",
+      "constraint": "finite nonnegative; threshold strictly below; budgets inclusive",
+      "invalidates": [
+        "effective_sequence",
+        "candidate_windows"
+      ],
+      "unit": "synthetic_price_unit"
+    },
+    "overlap_policy": {
+      "default": "RETAIN_ALL",
+      "type": "enum",
+      "scope": "event_sequence_localization",
+      "constraint": "retain overlapping distinct windows",
+      "invalidates": [
+        "candidate_windows"
+      ],
+      "unit": null
+    },
+    "candidate_budget": {
+      "default": null,
+      "type": "nullable_integer",
+      "scope": "event_sequence_localization",
+      "constraint": "null means no configured cap in finite fixture; exhaustion reports partial",
+      "invalidates": [
+        "coverage",
+        "frontier"
+      ],
+      "unit": null
+    },
+    "event_sequence_gate": {
+      "default": "EXACT",
+      "type": "enum",
+      "scope": "event_sequence_localization",
+      "constraint": "exact effective sequence in PC-001",
+      "invalidates": [
+        "candidate_windows"
+      ],
+      "unit": null
+    },
+    "adjacent_delta_gate_enabled": {
+      "default": false,
+      "type": "boolean",
+      "scope": "event_sequence_localization",
+      "constraint": "requires declared tolerance when true",
+      "invalidates": [
+        "candidate_windows"
+      ],
+      "unit": null
+    },
+    "adjacent_delta_tolerance": {
+      "default": 2,
+      "type": "number",
+      "scope": "event_sequence_localization",
+      "constraint": "finite nonnegative",
+      "invalidates": [
+        "candidate_windows"
+      ],
+      "unit": "synthetic_price_unit"
+    },
+    "membership": {
+      "default": "MANUALLY_DESIGNATED_ALL_SIX_MEMBERS",
+      "type": "enum",
+      "scope": "anchor_framing",
+      "constraint": "independent of search projection",
+      "invalidates": [
+        "frame",
+        "half_magnitude",
+        "correspondence"
+      ],
+      "unit": null
+    },
+    "anchor_included": {
+      "default": true,
+      "type": "boolean",
+      "scope": "anchor_framing",
+      "constraint": "explicit membership convention",
+      "invalidates": [
+        "frame",
+        "half_magnitude",
+        "correspondence"
+      ],
+      "unit": null
+    },
+    "weighting": {
+      "default": "EQUAL",
+      "type": "enum",
+      "scope": "anchor_framing",
+      "constraint": "equal weights in PC-001",
+      "invalidates": [
+        "frame",
+        "half_magnitude",
+        "correspondence"
+      ],
+      "unit": null
+    },
+    "normalization": {
+      "default": "NONE",
+      "type": "enum",
+      "scope": "anchor_framing",
+      "constraint": "alternative requires new contract",
+      "invalidates": [
+        "frame",
+        "half_magnitude",
+        "correspondence"
+      ],
+      "unit": null
+    },
+    "x_reference": {
+      "default": "ANCHOR_RELATIVE_SECONDS",
+      "type": "enum",
+      "scope": "anchor_framing",
+      "constraint": "qualified anchor required",
+      "invalidates": [
+        "frame",
+        "half_magnitude",
+        "correspondence"
+      ],
+      "unit": null
+    },
+    "y_reference": {
+      "default": "RAW_ANCHOR_DELTA",
+      "type": "enum",
+      "scope": "anchor_framing",
+      "constraint": "qualified anchor required",
+      "invalidates": [
+        "frame",
+        "half_magnitude",
+        "correspondence"
+      ],
+      "unit": null
+    },
+    "half_magnitude_tolerance": {
+      "default": 2,
+      "type": "number",
+      "scope": "geometric_filtering",
+      "constraint": "finite nonnegative; strict greater-than gate",
+      "invalidates": [
+        "filter_decisions"
+      ],
+      "unit": "synthetic_price_unit"
+    },
+    "split_frame_enabled": {
+      "default": false,
+      "type": "boolean",
+      "scope": "geometric_filtering",
+      "constraint": "requires certified partition and compatible alignment",
+      "invalidates": [
+        "filter_decisions"
+      ],
+      "unit": null
+    },
+    "partition": {
+      "default": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "type": "array",
+      "scope": "geometric_filtering",
+      "constraint": "disjoint nonempty blocks covering all six members exactly once",
+      "invalidates": [
+        "split_bounds",
+        "filter_decisions"
+      ],
+      "unit": null
+    },
+    "correspondence": {
+      "default": "FIXED_ONE_TO_ONE",
+      "type": "enum",
+      "scope": "structural_matching",
+      "constraint": "L1 only in PC-001",
+      "invalidates": [
+        "correspondence"
+      ],
+      "unit": null
+    },
+    "gap_budget": {
+      "default": null,
+      "type": "nullable_integer",
+      "scope": "structural_matching",
+      "constraint": "null means L2 not configured; not unlimited",
+      "invalidates": [
+        "correspondence"
+      ],
+      "unit": null
+    },
+    "geometry_scale": {
+      "default": 2,
+      "type": "number",
+      "scope": "structural_matching",
+      "constraint": "finite strictly positive; shared scale",
+      "invalidates": [
+        "node_scores",
+        "score_bounds"
+      ],
+      "unit": "synthetic_price_unit"
+    },
+    "weights": {
+      "default": {
+        "event": 0.2,
+        "geometry": 0.6,
+        "temporal": 0.2
+      },
+      "type": "object",
+      "scope": "structural_matching",
+      "constraint": "finite nonnegative event, geometry, temporal weights summing to one",
+      "invalidates": [
+        "root_score",
+        "score_bounds"
+      ],
+      "unit": null
+    },
+    "acceptance_threshold": {
+      "default": 0.85,
+      "type": "number",
+      "scope": "structural_matching",
+      "constraint": "[0,1]; equality accepted",
+      "invalidates": [
+        "qualification",
+        "filter_decisions"
+      ],
+      "unit": null
+    },
+    "outcome_horizon_bars": {
+      "default": null,
+      "type": "nullable_integer",
+      "scope": "market_evaluation",
+      "constraint": "positive required before evaluation",
+      "invalidates": [
+        "market_outcomes"
+      ],
+      "unit": "trading_bar"
+    },
+    "transaction_cost_fraction": {
+      "default": null,
+      "type": "nullable_number",
+      "scope": "market_evaluation",
+      "constraint": "nonnegative required for net outcomes; no assumed zero",
+      "invalidates": [
+        "net_outcomes"
+      ],
+      "unit": null
+    },
+    "group_max_leaf_members": {
+      "default": null,
+      "type": "nullable_integer",
+      "scope": "organization",
+      "constraint": "positive required before tree build",
+      "invalidates": [
+        "tree_membership",
+        "group_ccc"
+      ],
+      "unit": null
+    },
+    "max_region_calls": {
+      "default": null,
+      "type": "nullable_integer",
+      "scope": "pipeline",
+      "constraint": "nonnegative explicit task budget required before optional operation; null is unconfigured",
+      "invalidates": [
+        "coverage",
+        "frontier"
+      ],
+      "unit": null
+    },
+    "max_residual_calls": {
+      "default": null,
+      "type": "nullable_integer",
+      "scope": "pipeline",
+      "constraint": "nonnegative explicit task budget required before optional operation; null is unconfigured",
+      "invalidates": [
+        "coverage",
+        "frontier"
+      ],
+      "unit": null
+    },
+    "max_residual_depth": {
+      "default": null,
+      "type": "nullable_integer",
+      "scope": "pipeline",
+      "constraint": "nonnegative explicit task budget required before optional operation; null is unconfigured",
+      "invalidates": [
+        "coverage",
+        "frontier"
+      ],
+      "unit": null
+    },
+    "max_anchor_hypotheses": {
+      "default": null,
+      "type": "nullable_integer",
+      "scope": "pipeline",
+      "constraint": "nonnegative explicit task budget required before optional operation; null is unconfigured",
+      "invalidates": [
+        "coverage",
+        "frontier"
+      ],
+      "unit": null
+    },
+    "max_method_proposals": {
+      "default": null,
+      "type": "nullable_integer",
+      "scope": "pipeline",
+      "constraint": "nonnegative explicit task budget required before optional operation; null is unconfigured",
+      "invalidates": [
+        "coverage",
+        "frontier"
+      ],
+      "unit": null
+    },
+    "exploration_budget": {
+      "default": null,
+      "type": "nullable_integer",
+      "scope": "pipeline",
+      "constraint": "nonnegative explicit task budget required before optional operation; null is unconfigured",
+      "invalidates": [
+        "coverage",
+        "frontier"
+      ],
+      "unit": null
+    },
+    "heuristic_mode": {
+      "default": "SHADOW",
+      "type": "enum",
+      "scope": "geometric_filtering",
+      "constraint": "shadow suggestions never remove candidates",
+      "invalidates": [
+        "filter_decisions",
+        "coverage"
+      ],
+      "unit": null
+    },
+    "automatic_promotion": {
+      "default": false,
+      "type": "boolean",
+      "scope": "method_learning",
+      "constraint": "must remain false",
+      "invalidates": [
+        "promotion_review"
+      ],
+      "unit": null
+    }
+  },
+  "variant_overrides": [
+    {
+      "variant_id": "strict-pv",
+      "revision": "0.1.0",
+      "overrides": {
+        "minimum_local_prominence": 1,
+        "cliffs_enabled": false,
+        "endpoint_policy": "UNCONFIRMED",
+        "dynamic_filler_enabled": false
+      },
+      "status": "PROPOSED_NOT_ACTIVE"
+    },
+    {
+      "variant_id": "dynamic-filler",
+      "revision": "0.1.0",
+      "overrides": {
+        "filler_threshold": 1,
+        "max_consecutive_fillers": 2,
+        "max_total_fillers": 4,
+        "max_skipped_span_seconds": 120,
+        "max_connecting_path_variation": 10
+      },
+      "status": "PROPOSED_NOT_ACTIVE"
+    },
+    {
+      "variant_id": "raw-anchor",
+      "revision": "0.1.0",
+      "overrides": {
+        "membership": "MANUALLY_DESIGNATED_ALL_SIX_MEMBERS",
+        "anchor_included": true,
+        "weighting": "EQUAL",
+        "normalization": "NONE"
+      },
+      "status": "PROPOSED_NOT_ACTIVE"
+    },
+    {
+      "variant_id": "relative-anchor",
+      "revision": "0.1.0",
+      "overrides": {
+        "normalization": "DIVIDE_BY_POSITIVE_ANCHOR_PRICE"
+      },
+      "status": "PROPOSED_NOT_ACTIVE"
+    },
+    {
+      "variant_id": "log-anchor",
+      "revision": "0.1.0",
+      "overrides": {
+        "normalization": "LOG_PRICE_RATIO"
+      },
+      "status": "PROPOSED_NOT_ACTIVE"
+    },
+    {
+      "variant_id": "volatility-anchor",
+      "revision": "0.1.0",
+      "overrides": {
+        "normalization": "COMMON_QUALIFIED_VOLATILITY_SCALE"
+      },
+      "status": "PROPOSED_NOT_ACTIVE"
+    },
+    {
+      "variant_id": "range-anchor",
+      "revision": "0.1.0",
+      "overrides": {
+        "normalization": "DECLARED_POSITIVE_RANGE_SCALE"
+      },
+      "status": "PROPOSED_NOT_ACTIVE"
+    },
+    {
+      "variant_id": "split-frame",
+      "revision": "0.1.0",
+      "overrides": {
+        "partition": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3,
+            4,
+            5
+          ]
+        ]
+      },
+      "status": "PROPOSED_NOT_ACTIVE"
+    },
+    {
+      "variant_id": "aligned-l1",
+      "revision": "0.1.0",
+      "overrides": {
+        "correspondence": "FIXED_ONE_TO_ONE",
+        "geometry_scale": 2,
+        "weights": {
+          "event": 0.2,
+          "geometry": 0.6,
+          "temporal": 0.2
+        },
+        "acceptance_threshold": 0.85
+      },
+      "status": "PROPOSED_NOT_ACTIVE"
+    },
+    {
+      "variant_id": "near-aligned-l2",
+      "revision": "0.1.0",
+      "overrides": {
+        "correspondence": "BOUNDED_ALIGNMENT",
+        "gap_budget": null
+      },
+      "status": "PROPOSED_NOT_ACTIVE"
+    },
+    {
+      "variant_id": "general-unaligned-l3",
+      "revision": "0.1.0",
+      "overrides": {
+        "correspondence": "PARTIAL_MULTI_HYPOTHESIS"
+      },
+      "status": "PROPOSED_NOT_ACTIVE"
+    }
+  ],
+  "inheritance": {
+    "precedence_low_to_high": [
+      "project_defaults",
+      "perspective_variant",
+      "method_revision",
+      "parent_child_fiu",
+      "authorized_task_override"
+    ],
+    "resolution": "Validate each override against hard constraints; reject unknown keys; freeze effective settings and source trace before execution. No implicit merge of arrays or weight objects. Conflicting shared keys require one explicit resolved value.",
+    "snapshot_fields": [
+      "task_id",
+      "contract_ref",
+      "method_refs",
+      "perspective_refs",
+      "effective_settings",
+      "source_trace",
+      "evidence_revision",
+      "availability_cutoff",
+      "canonicalization_version",
+      "settings_digest"
+    ],
+    "digest_policy": "Use declared canonical serialization and SHA-256 at execution; no fabricated digest."
+  },
+  "hard_constraints": [
+    "Immutable raw evidence and provenance; no future evidence at decision cutoff.",
+    "No silent gap bridging, deletion of original events, or promotion of inferred observations to observed facts.",
+    "Protected anchors cannot be downgraded; unresolved filler evidence stays unresolved.",
+    "Phase 1 projection does not define Phase 2 frame membership.",
+    "Certified exclusion requires compatible frame, correspondence, units, weights, score contract and valid bound; PC-001 uses distance > tolerance AND score upper bound < threshold.",
+    "Missing evidence is not zero; unresolved or budget-limited work is never complete coverage.",
+    "Structural qualification is separate from market effectiveness; no automatic activation or trading authorization."
+  ],
+  "failure_semantics": {
+    "invalid_settings": "INVALID_CONTRACT",
+    "missing_evidence": "UNRESOLVED",
+    "budget_exhausted": "PARTIAL_BUDGET",
+    "heuristic_exclusion": "PARTIAL_HEURISTIC",
+    "complete": "COMPLETE_WITHIN_CONTRACT"
+  },
+  "dependency_edges": [
+    [
+      "observations",
+      "segments"
+    ],
+    [
+      "segments",
+      "events"
+    ],
+    [
+      "events",
+      "event_words"
+    ],
+    [
+      "event_words",
+      "index"
+    ],
+    [
+      "event_words",
+      "effective_sequence"
+    ],
+    [
+      "effective_sequence",
+      "candidate_windows"
+    ],
+    [
+      "index",
+      "candidate_windows"
+    ],
+    [
+      "candidate_windows",
+      "frame"
+    ],
+    [
+      "frame",
+      "half_magnitude"
+    ],
+    [
+      "frame",
+      "split_bounds"
+    ],
+    [
+      "frame",
+      "correspondence"
+    ],
+    [
+      "half_magnitude",
+      "score_bounds"
+    ],
+    [
+      "split_bounds",
+      "score_bounds"
+    ],
+    [
+      "correspondence",
+      "node_scores"
+    ],
+    [
+      "node_scores",
+      "root_score"
+    ],
+    [
+      "root_score",
+      "qualification"
+    ],
+    [
+      "score_bounds",
+      "filter_decisions"
+    ],
+    [
+      "filter_decisions",
+      "qualification"
+    ],
+    [
+      "qualification",
+      "market_outcomes"
+    ],
+    [
+      "market_outcomes",
+      "net_outcomes"
+    ],
+    [
+      "tree_membership",
+      "group_ccc"
+    ],
+    [
+      "group_ccc",
+      "region_certificates"
+    ],
+    [
+      "score_bounds",
+      "region_certificates"
+    ],
+    [
+      "filter_decisions",
+      "region_certificates"
+    ]
+  ],
+  "invalidation_policy": "Propagate changes transitively over actual recorded dependencies; retain old revisions; invalidate expanded group certificates unless requalified. Reuse exact results only with compatible identities and contracts. Budget changes affect coverage, not already qualified leaf values.",
+  "learning_policy": {
+    "lifecycle": [
+      "PROPOSED",
+      "DEVELOPMENT_QUALIFIED",
+      "INDEPENDENTLY_VALIDATED",
+      "ACTIVE",
+      "RETIRED"
+    ],
+    "proposal_execution_validation_separate": true,
+    "human_approval_required": true,
+    "production_activation_allowed": false,
+    "validation_refs": []
+  },
+  "companion_registries": [
+    "PATTERN-REGISTRY.json",
+    "METHOD-REGISTRY.json",
+    "PERSPECTIVE-REGISTRY.json",
+    "CANONICAL-EXAMPLE-DATA.json",
+    "METRIC-REGISTRY.json"
+  ],
+  "design_refs": [
+    "../specs/SPEC-014-Control-Plane-Settings-and-Method-Versioning.md",
+    "../specs/SPEC-010-Three-Phase-Search-Pipeline-and-FIU-Interfaces.md",
+    "../extensions/EXT-007-Learning-Filtering-Methods-and-Computational-Responsibility-Allocation.md"
+  ]
+}

@@ -1,0 +1,1782 @@
+{
+  "registry_id": "MCPMA-2027-METHOD-REGISTRY",
+  "schema_version": "0.1.0",
+  "release_version": "0.1.0",
+  "language": "en",
+  "status": "DESIGN_PROPOSALS_ONLY",
+  "description": "Versioned method catalog; not executable code or production authorization.",
+  "id_policy": {
+    "method_key": [
+      "method_id",
+      "revision"
+    ],
+    "immutable_revisions": true,
+    "revision_format": "semantic version string per SPEC-014",
+    "cross_registry_bindings": "Pending reconciliation; PC-001 remains unchanged",
+    "unknown_values": "null means unassigned, not zero"
+  },
+  "lifecycle": [
+    "PROPOSED",
+    "DEVELOPMENT_QUALIFIED",
+    "INDEPENDENTLY_VALIDATED",
+    "ACTIVE",
+    "RETIRED"
+  ],
+  "promotion_policy": {
+    "auto_promote": false,
+    "required": [
+      "implementation identity",
+      "resolved settings schema",
+      "compatible interface",
+      "development evidence",
+      "independent validation",
+      "authorized promotion"
+    ],
+    "revision_changes": "Create new immutable revision; preserve historical references"
+  },
+  "method_count": 29,
+  "methods": [
+    {
+      "method_id": "observation-qualification",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "professional",
+      "phase": "preparation",
+      "responsibility": "Qualify point-in-time observations",
+      "method_kind": "COMPUTATION",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "preparation"
+      ],
+      "input_contract": [
+        "raw observations",
+        "cutoff"
+      ],
+      "output_contract": [
+        "qualified segments",
+        "provenance",
+        "gaps"
+      ],
+      "dependency_refs": [],
+      "parent_method_refs": [],
+      "preconditions": [
+        "declared units and revision"
+      ],
+      "algorithm_summary": "Check availability, segment boundaries and revisions; retain immutable evidence.",
+      "limitations": "No silent interpolation or future observations.",
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "NOT_CERTIFIED_BY_REGISTRY",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-001-Market-Curve-Data-and-CCC-Schema.md",
+          "../specs/SPEC-014-Control-Plane-Settings-and-Method-Versioning.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "vip-extraction",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "professional",
+      "phase": "preparation",
+      "responsibility": "Extract VIP events",
+      "method_kind": "COMPUTATION",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "preparation"
+      ],
+      "input_contract": [
+        "qualified segments"
+      ],
+      "output_contract": [
+        "event CCC"
+      ],
+      "dependency_refs": [
+        {
+          "method_id": "observation-qualification",
+          "revision": "0.1.0",
+          "required": true
+        }
+      ],
+      "parent_method_refs": [],
+      "preconditions": [
+        "fixed extraction perspective"
+      ],
+      "algorithm_summary": "Detect strict interior extrema; optional cliff intervals and filler under explicit policy.",
+      "limitations": "Endpoints require confirmation; scale dependent.",
+      "settings_keys": [
+        "minimum_local_prominence",
+        "cliffs_enabled"
+      ],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "NOT_CERTIFIED_BY_REGISTRY",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-002-VIP-Extraction-and-Event-Word-Encoding.md",
+          "../extensions/EXT-004-Multi-Scale-VIP-Perspectives-and-Adaptive-Event-Languages.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "adjacent-delta",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "professional",
+      "phase": "event_sequence_localization",
+      "responsibility": "Local reference transformation",
+      "method_kind": "COMPUTATION",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "event_sequence_localization"
+      ],
+      "input_contract": [
+        "ordered members"
+      ],
+      "output_contract": [
+        "adjacent deltas"
+      ],
+      "dependency_refs": [
+        {
+          "method_id": "observation-qualification",
+          "revision": "0.1.0",
+          "required": true
+        }
+      ],
+      "parent_method_refs": [],
+      "preconditions": [
+        "compatible units and contiguous support"
+      ],
+      "algorithm_summary": "d_i=y_i-y_(i-1); first delta null. Recompute across retained members when projection changes.",
+      "limitations": "Do not bridge missing segments.",
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "NOT_CERTIFIED_BY_REGISTRY",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-004-Adjacent-Delta-and-Anchor-Delta-Reference-Transform.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "event-word-encoding",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "professional",
+      "phase": "event_sequence_localization",
+      "responsibility": "Encode stable event alphabet",
+      "method_kind": "COMPUTATION",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "event_sequence_localization"
+      ],
+      "input_contract": [
+        "event CCC"
+      ],
+      "output_contract": [
+        "P/V/C/F words",
+        "evidence links"
+      ],
+      "dependency_refs": [
+        {
+          "method_id": "vip-extraction",
+          "revision": "0.1.0",
+          "required": true
+        }
+      ],
+      "parent_method_refs": [],
+      "preconditions": [
+        "qualified event types"
+      ],
+      "algorithm_summary": "Preserve original event types and rich CCC separately.",
+      "limitations": "Words are lossy.",
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "NOT_CERTIFIED_BY_REGISTRY",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-002-VIP-Extraction-and-Event-Word-Encoding.md",
+          "../specs/SPEC-005-Event-Sequence-Search-and-Merge-Engine.md",
+          "../extensions/EXT-004-Multi-Scale-VIP-Perspectives-and-Adaptive-Event-Languages.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "dynamic-filler-qualification",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "professional",
+      "phase": "event_sequence_localization",
+      "responsibility": "Qualify effective filler",
+      "method_kind": "COMPUTATION",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "event_sequence_localization"
+      ],
+      "input_contract": [
+        "event words",
+        "control plane"
+      ],
+      "output_contract": [
+        "RETAIN/FILLER/UNRESOLVED",
+        "qualification trace"
+      ],
+      "dependency_refs": [
+        {
+          "method_id": "event-word-encoding",
+          "revision": "0.1.0",
+          "required": true
+        }
+      ],
+      "parent_method_refs": [],
+      "preconditions": [
+        "protected anchors and filler budgets"
+      ],
+      "algorithm_summary": "Apply versioned isFiller policy; validate joint skip constraints.",
+      "limitations": "No deletion of original evidence; does not recover absent VIP.",
+      "settings_keys": [
+        "filler_threshold",
+        "max_consecutive_fillers",
+        "max_total_fillers"
+      ],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "NOT_CERTIFIED_BY_REGISTRY",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-006-Dynamic-Filler-Plugin-and-Qualification-Control.md",
+          "../extensions/EXT-003-From-Dynamic-Filler-Words-to-Contextual-Structural-Nodes.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "deterministic-merge",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "professional",
+      "phase": "event_sequence_localization",
+      "responsibility": "Localize candidate windows",
+      "method_kind": "COMPUTATION",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "event_sequence_localization"
+      ],
+      "input_contract": [
+        "target words",
+        "effective event stream"
+      ],
+      "output_contract": [
+        "candidate windows",
+        "anchor hypotheses",
+        "coverage"
+      ],
+      "dependency_refs": [
+        {
+          "method_id": "event-word-encoding",
+          "revision": "0.1.0",
+          "required": true
+        },
+        {
+          "method_id": "adjacent-delta",
+          "revision": "0.1.0",
+          "required": true
+        },
+        {
+          "method_id": "dynamic-filler-qualification",
+          "revision": "0.1.0",
+          "required": false,
+          "condition": "dynamic_filler_enabled == true; otherwise identity projection"
+        }
+      ],
+      "parent_method_refs": [],
+      "preconditions": [
+        "resolved projection and segment boundaries"
+      ],
+      "algorithm_summary": "Scan eligible starts; preserve overlaps and skip trace; optional compatible index.",
+      "limitations": "Linear per fixed no-backtracking attempt, not global search complexity.",
+      "settings_keys": [
+        "overlap_policy",
+        "candidate_budget"
+      ],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "NOT_CERTIFIED_BY_REGISTRY",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-005-Event-Sequence-Search-and-Merge-Engine.md",
+          "../specs/SPEC-006-Dynamic-Filler-Plugin-and-Qualification-Control.md",
+          "../specs/SPEC-010-Three-Phase-Search-Pipeline-and-FIU-Interfaces.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "anchor-qualification",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "professional",
+      "phase": "anchor_framing",
+      "responsibility": "Qualify triggering anchor",
+      "method_kind": "COMPUTATION",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "anchor_framing"
+      ],
+      "input_contract": [
+        "candidate",
+        "anchor hypothesis",
+        "evidence"
+      ],
+      "output_contract": [
+        "qualified anchor or unresolved"
+      ],
+      "dependency_refs": [
+        {
+          "method_id": "deterministic-merge",
+          "revision": "0.1.0",
+          "required": true
+        }
+      ],
+      "parent_method_refs": [],
+      "preconditions": [
+        "observed anchor and availability"
+      ],
+      "algorithm_summary": "Validate role, support and cutoff before forming reference.",
+      "limitations": "Hypothesis is not qualified anchor.",
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "NOT_CERTIFIED_BY_REGISTRY",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-007-Triggering-Anchor-and-VIP-Frame-Construction.md",
+          "../extensions/EXT-006-Progressive-Reference-Formation-and-General-Structural-Matching.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "anchor-delta-frame",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "professional",
+      "phase": "anchor_framing",
+      "responsibility": "Construct anchor-relative frame",
+      "method_kind": "COMPUTATION",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "anchor_framing"
+      ],
+      "input_contract": [
+        "qualified anchor",
+        "designated members"
+      ],
+      "output_contract": [
+        "frame CCC",
+        "X/Y deltas"
+      ],
+      "dependency_refs": [
+        {
+          "method_id": "anchor-qualification",
+          "revision": "0.1.0",
+          "required": true
+        }
+      ],
+      "parent_method_refs": [],
+      "preconditions": [
+        "explicit membership and weights"
+      ],
+      "algorithm_summary": "D_i=y_i-y_a; X_i=x_i-x_a; preserve original coordinates.",
+      "limitations": "Phase 1 filler does not automatically change frame membership.",
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "NOT_CERTIFIED_BY_REGISTRY",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-004-Adjacent-Delta-and-Anchor-Delta-Reference-Transform.md",
+          "../specs/SPEC-007-Triggering-Anchor-and-VIP-Frame-Construction.md",
+          "../extensions/EXT-006-Progressive-Reference-Formation-and-General-Structural-Matching.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "half-magnitude",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "professional",
+      "phase": "geometric_filtering",
+      "responsibility": "Compute signed H",
+      "method_kind": "COMPUTATION",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "geometric_filtering"
+      ],
+      "input_contract": [
+        "frame CCC"
+      ],
+      "output_contract": [
+        "H or interval"
+      ],
+      "dependency_refs": [
+        {
+          "method_id": "anchor-delta-frame",
+          "revision": "0.1.0",
+          "required": true
+        }
+      ],
+      "parent_method_refs": [],
+      "preconditions": [
+        "nonempty equal-weight designated frame"
+      ],
+      "algorithm_summary": "H=y_a-mean(y_i).",
+      "limitations": "Translation invariant, not scale invariant; collisions possible.",
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "NOT_CERTIFIED_BY_REGISTRY",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-008-Half-Magnitude-Filtering-Algorithm.md",
+          "../extensions/EXT-005-Alternative-VIP-Framing-and-Normalization-Methods.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "half-magnitude-filter",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "professional",
+      "phase": "geometric_filtering",
+      "responsibility": "Qualify H-based exclusion",
+      "method_kind": "CERTIFIED_BOUND",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "geometric_filtering"
+      ],
+      "input_contract": [
+        "target H",
+        "candidate H",
+        "score contract"
+      ],
+      "output_contract": [
+        "PASS/REJECT/UNDETERMINED",
+        "certificate"
+      ],
+      "dependency_refs": [
+        {
+          "method_id": "half-magnitude",
+          "revision": "0.1.0",
+          "required": true
+        }
+      ],
+      "parent_method_refs": [],
+      "preconditions": [
+        "fixed aligned equal-weight members; common scale; nonnegative weights"
+      ],
+      "algorithm_summary": "h=abs(H_T-H_C); U=1-wG+wG*max(0,1-h/sY). PC-001 rejects only h>tau AND U<theta.",
+      "limitations": "Threshold alone is heuristic; equality retained; unknown forwarded.",
+      "settings_keys": [
+        "half_magnitude_tolerance",
+        "geometry_scale",
+        "acceptance_threshold"
+      ],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "CONDITIONAL_IDENTITY_OR_BOUND",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-008-Half-Magnitude-Filtering-Algorithm.md",
+          "../specs/SPEC-009-VIP-Correspondence-and-Scoring-Tree-Algorithm.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "alternative-normalization",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "professional",
+      "phase": "anchor_framing",
+      "responsibility": "Select explicit X/Y normalization",
+      "method_kind": "COMPUTATION",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "anchor_framing"
+      ],
+      "input_contract": [
+        "frame",
+        "normalization contract"
+      ],
+      "output_contract": [
+        "normalized frame",
+        "scale metadata"
+      ],
+      "dependency_refs": [
+        {
+          "method_id": "anchor-delta-frame",
+          "revision": "0.1.0",
+          "required": true
+        }
+      ],
+      "parent_method_refs": [],
+      "preconditions": [
+        "positive denominators; point-in-time scales"
+      ],
+      "algorithm_summary": "Raw, relative, log, common scale, volatility or range; retain raw evidence.",
+      "limitations": "Different normalization changes semantics; no automatic equivalence.",
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "NOT_CERTIFIED_BY_REGISTRY",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-004-Adjacent-Delta-and-Anchor-Delta-Reference-Transform.md",
+          "../specs/SPEC-007-Triggering-Anchor-and-VIP-Frame-Construction.md",
+          "../extensions/EXT-005-Alternative-VIP-Framing-and-Normalization-Methods.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "split-frame-bound",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "professional",
+      "phase": "geometric_filtering",
+      "responsibility": "Compute complementary distance bound",
+      "method_kind": "CERTIFIED_BOUND",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "geometric_filtering"
+      ],
+      "input_contract": [
+        "aligned frames",
+        "partition"
+      ],
+      "output_contract": [
+        "lower bound",
+        "optional score certificate"
+      ],
+      "dependency_refs": [
+        {
+          "method_id": "anchor-delta-frame",
+          "revision": "0.1.0",
+          "required": true
+        }
+      ],
+      "parent_method_refs": [],
+      "preconditions": [
+        "fixed disjoint exhaustive partition and common weights"
+      ],
+      "algorithm_summary": "L=sum_B abs(sum_i_in_B residual_i)/n; H distance <= L <= MAE. Exclude only if authorized score upper bound < theta.",
+      "limitations": "Partition and score contract must be versioned.",
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "CONDITIONAL_IDENTITY_OR_BOUND",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-008-Half-Magnitude-Filtering-Algorithm.md",
+          "../specs/SPEC-009-VIP-Correspondence-and-Scoring-Tree-Algorithm.md",
+          "../extensions/EXT-005-Alternative-VIP-Framing-and-Normalization-Methods.md",
+          "../extensions/EXT-007-Learning-Filtering-Methods-and-Computational-Responsibility-Allocation.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "fixed-correspondence",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "professional",
+      "phase": "structural_matching",
+      "responsibility": "Establish L1 correspondence",
+      "method_kind": "COMPUTATION",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "structural_matching"
+      ],
+      "input_contract": [
+        "target frame",
+        "candidate frame"
+      ],
+      "output_contract": [
+        "member mapping"
+      ],
+      "dependency_refs": [
+        {
+          "method_id": "anchor-delta-frame",
+          "revision": "0.1.0",
+          "required": true
+        }
+      ],
+      "parent_method_refs": [],
+      "preconditions": [
+        "same cardinality and compatible roles"
+      ],
+      "algorithm_summary": "Map declared members one-to-one.",
+      "limitations": "No general unaligned support.",
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "NOT_CERTIFIED_BY_REGISTRY",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-009-VIP-Correspondence-and-Scoring-Tree-Algorithm.md",
+          "../extensions/EXT-001-From-Aligned-Market-Curve-Matching-to-General-Unaligned-Time-Series-Intelligence.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "bounded-alignment",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "professional",
+      "phase": "structural_matching",
+      "responsibility": "Propose L2 correspondence",
+      "method_kind": "COMPUTATION",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "structural_matching"
+      ],
+      "input_contract": [
+        "event/frame evidence"
+      ],
+      "output_contract": [
+        "bounded mapping hypotheses"
+      ],
+      "dependency_refs": [
+        {
+          "method_id": "anchor-delta-frame",
+          "revision": "0.1.0",
+          "required": true
+        }
+      ],
+      "parent_method_refs": [],
+      "preconditions": [
+        "explicit gap and distortion budgets"
+      ],
+      "algorithm_summary": "Bounded edit or dynamic programming alignment; retain alternatives.",
+      "limitations": "L3 general matching deferred; L1 certificates not transferable.",
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "NOT_CERTIFIED_BY_REGISTRY",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-009-VIP-Correspondence-and-Scoring-Tree-Algorithm.md",
+          "../extensions/EXT-001-From-Aligned-Market-Curve-Matching-to-General-Unaligned-Time-Series-Intelligence.md",
+          "../extensions/EXT-002-Missing-VIP-Intelligence-and-Upstream-Responsibility-Routing.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "structural-scoring-tree",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "professional",
+      "phase": "structural_matching",
+      "responsibility": "Score and qualify morphology",
+      "method_kind": "COMPUTATION",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "structural_matching"
+      ],
+      "input_contract": [
+        "mapping",
+        "frame evidence",
+        "score contract"
+      ],
+      "output_contract": [
+        "node scores",
+        "root score interval",
+        "residuals",
+        "qualification"
+      ],
+      "dependency_refs": [
+        {
+          "method_id": "fixed-correspondence",
+          "revision": "0.1.0",
+          "required": true
+        }
+      ],
+      "parent_method_refs": [],
+      "preconditions": [
+        "nonnegative normalized weights; explicit missing policy"
+      ],
+      "algorithm_summary": "Aggregate event, geometry and temporal scores; PC-001 qG=max(0,1-MAE/2), Q=.2qE+.6qG+.2qT.",
+      "limitations": "Score not probability or market prediction; missing evidence not zero.",
+      "settings_keys": [
+        "geometry_scale",
+        "weights",
+        "acceptance_threshold"
+      ],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "NOT_CERTIFIED_BY_REGISTRY",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-009-VIP-Correspondence-and-Scoring-Tree-Algorithm.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "three-phase-fiu",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "organization",
+      "phase": "pipeline",
+      "responsibility": "Compose core stages",
+      "method_kind": "COMPUTATION",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "pipeline"
+      ],
+      "input_contract": [
+        "target",
+        "curve index",
+        "resolved contract"
+      ],
+      "output_contract": [
+        "occurrences",
+        "coverage ledger",
+        "residuals"
+      ],
+      "dependency_refs": [
+        {
+          "method_id": "deterministic-merge",
+          "revision": "0.1.0",
+          "required": true
+        },
+        {
+          "method_id": "half-magnitude-filter",
+          "revision": "0.1.0",
+          "required": true
+        },
+        {
+          "method_id": "structural-scoring-tree",
+          "revision": "0.1.0",
+          "required": true
+        }
+      ],
+      "parent_method_refs": [],
+      "preconditions": [
+        "frozen versions and compatible interfaces"
+      ],
+      "algorithm_summary": "Localize, frame/filter, fine match; forward unresolved where possible.",
+      "limitations": "Execution status separate from qualification.",
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "NOT_CERTIFIED_BY_REGISTRY",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-010-Three-Phase-Search-Pipeline-and-FIU-Interfaces.md",
+          "../specs/SPEC-014-Control-Plane-Settings-and-Method-Versioning.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "market-impact",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "professional",
+      "phase": "market_evaluation",
+      "responsibility": "Measure observed outcomes",
+      "method_kind": "COMPUTATION",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "market_evaluation"
+      ],
+      "input_contract": [
+        "qualified occurrence",
+        "decision/entry times",
+        "future outcome evidence"
+      ],
+      "output_contract": [
+        "returns",
+        "MFE/MAE",
+        "persistence",
+        "cost-adjusted outcomes"
+      ],
+      "dependency_refs": [
+        {
+          "method_id": "observation-qualification",
+          "revision": "0.1.0",
+          "required": true
+        }
+      ],
+      "parent_method_refs": [],
+      "preconditions": [
+        "decision <= entry <= horizon; outcome maturity"
+      ],
+      "algorithm_summary": "Compute declared directional horizon metrics and benchmark excess.",
+      "limitations": "No lookahead; pending/censored not zero.",
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "NOT_CERTIFIED_BY_REGISTRY",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-011-Market-Impact-and-Effectiveness-Evaluation.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "effectiveness-validation",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "professional",
+      "phase": "market_evaluation",
+      "responsibility": "Evaluate market effectiveness",
+      "method_kind": "COMPUTATION",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "market_evaluation"
+      ],
+      "input_contract": [
+        "outcome records",
+        "baseline",
+        "split protocol"
+      ],
+      "output_contract": [
+        "held-out metrics",
+        "uncertainty",
+        "limitations"
+      ],
+      "dependency_refs": [
+        {
+          "method_id": "market-impact",
+          "revision": "0.1.0",
+          "required": true
+        }
+      ],
+      "parent_method_refs": [],
+      "preconditions": [
+        "frozen policy; chronological splits; purge/embargo"
+      ],
+      "algorithm_summary": "Compare net outcomes, coverage and matched controls with dependence-aware uncertainty.",
+      "limitations": "Association not causality; no trading authorization.",
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "NOT_CERTIFIED_BY_REGISTRY",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-011-Market-Impact-and-Effectiveness-Evaluation.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "multi-pattern-organization",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "organization",
+      "phase": "organization",
+      "responsibility": "Organize sparse comparison relation",
+      "method_kind": "COMPUTATION",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "organization"
+      ],
+      "input_contract": [
+        "pair results"
+      ],
+      "output_contract": [
+        "pattern/curve/occurrence/event/method views"
+      ],
+      "dependency_refs": [
+        {
+          "method_id": "three-phase-fiu",
+          "revision": "0.1.0",
+          "required": true
+        }
+      ],
+      "parent_method_refs": [],
+      "preconditions": [
+        "unique versioned pair keys"
+      ],
+      "algorithm_summary": "Reuse shared preparation; aggregate distinct views without duplicate evidence.",
+      "limitations": "Unvisited pairs not rejected.",
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "NOT_CERTIFIED_BY_REGISTRY",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-012-Multi-Pattern-Multi-Curve-and-Event-Interference.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "conditional-branching",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "learning",
+      "phase": "method_learning",
+      "responsibility": "Propose interference-conditioned branches",
+      "method_kind": "COMPUTATION",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "method_learning"
+      ],
+      "input_contract": [
+        "residuals",
+        "context evidence",
+        "development loss"
+      ],
+      "output_contract": [
+        "branch proposals"
+      ],
+      "dependency_refs": [
+        {
+          "method_id": "multi-pattern-organization",
+          "revision": "0.1.0",
+          "required": true
+        }
+      ],
+      "parent_method_refs": [],
+      "preconditions": [
+        "point-in-time context; support and complexity gates"
+      ],
+      "algorithm_summary": "Compare parent versus branch loss minus complexity penalty; validate independently.",
+      "limitations": "Unknown context distinct from verified absence; no causal claim.",
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "NOT_CERTIFIED_BY_REGISTRY",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-012-Multi-Pattern-Multi-Curve-and-Event-Interference.md",
+          "../extensions/EXT-008-From-Known-Pattern-Search-to-Endogenous-Pattern-Discovery.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "dual-differential-trees",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "organization",
+      "phase": "organization",
+      "responsibility": "Build target and occurrence trees",
+      "method_kind": "COMPUTATION",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "organization"
+      ],
+      "input_contract": [
+        "compatible frame summaries"
+      ],
+      "output_contract": [
+        "tree revisions",
+        "group CCC",
+        "unresolved frontier"
+      ],
+      "dependency_refs": [
+        {
+          "method_id": "half-magnitude",
+          "revision": "0.1.0",
+          "required": true
+        }
+      ],
+      "parent_method_refs": [],
+      "preconditions": [
+        "disjoint child partitions and enclosure validity"
+      ],
+      "algorithm_summary": "Sort signed H within compatible partitions; aggregate min/max/count; preserve unknown frontier.",
+      "limitations": "No guaranteed logarithmic updates.",
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "NOT_CERTIFIED_BY_REGISTRY",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-013-Dual-Differential-Tree-and-Mountain-Echo-Interfaces.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "mountain-echo",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "organization",
+      "phase": "group_filtering",
+      "responsibility": "Localize pair regions",
+      "method_kind": "CERTIFIED_BOUND",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "group_filtering"
+      ],
+      "input_contract": [
+        "dual trees",
+        "score contract"
+      ],
+      "output_contract": [
+        "EXCLUDE/REFINE/LEAF_READY/UNRESOLVED",
+        "coverage ledger"
+      ],
+      "dependency_refs": [
+        {
+          "method_id": "dual-differential-trees",
+          "revision": "0.1.0",
+          "required": true
+        },
+        {
+          "method_id": "half-magnitude-filter",
+          "revision": "0.1.0",
+          "required": true
+        }
+      ],
+      "parent_method_refs": [],
+      "preconditions": [
+        "certified enclosures; compatible contract"
+      ],
+      "algorithm_summary": "dmin=max(0,LT-UC,LC-UT); apply authorized exclusion; refine disjoint Cartesian regions.",
+      "limitations": "Worst case pairwise; unknown cannot prune.",
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "CONDITIONAL_IDENTITY_OR_BOUND",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-013-Dual-Differential-Tree-and-Mountain-Echo-Interfaces.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "dependency-aware-reuse",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "organization",
+      "phase": "organization",
+      "responsibility": "Reuse historical computation",
+      "method_kind": "COMPUTATION",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "organization"
+      ],
+      "input_contract": [
+        "artifact revisions",
+        "dependency graph",
+        "new contract"
+      ],
+      "output_contract": [
+        "EXACT/CONDITIONAL/GUIDANCE/INVALID"
+      ],
+      "dependency_refs": [],
+      "parent_method_refs": [],
+      "preconditions": [
+        "immutable dependency identities"
+      ],
+      "algorithm_summary": "Invalidate affected descendants; conditional reuse requires proof.",
+      "limitations": "Topology changes invalidate affected group certificates.",
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "NOT_CERTIFIED_BY_REGISTRY",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-013-Dual-Differential-Tree-and-Mountain-Echo-Interfaces.md",
+          "../specs/SPEC-014-Control-Plane-Settings-and-Method-Versioning.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "missing-vip-routing",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "organization",
+      "phase": "residual_routing",
+      "responsibility": "Route missing evidence",
+      "method_kind": "COMPUTATION",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "residual_routing"
+      ],
+      "input_contract": [
+        "typed residual",
+        "budget",
+        "evidence revisions"
+      ],
+      "output_contract": [
+        "local calls",
+        "echoes",
+        "requalification"
+      ],
+      "dependency_refs": [
+        {
+          "method_id": "structural-scoring-tree",
+          "revision": "0.1.0",
+          "required": true
+        }
+      ],
+      "parent_method_refs": [],
+      "preconditions": [
+        "bounded tasks/depth; dedup call identities"
+      ],
+      "algorithm_summary": "Diagnose observation, recognition, perspective or structural absence; route upstream.",
+      "limitations": "Unknown cause remains unresolved.",
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "NOT_CERTIFIED_BY_REGISTRY",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-010-Three-Phase-Search-Pipeline-and-FIU-Interfaces.md",
+          "../extensions/EXT-002-Missing-VIP-Intelligence-and-Upstream-Responsibility-Routing.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "filter-ordering",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "learning",
+      "phase": "method_learning",
+      "responsibility": "Optimize compatible filter order",
+      "method_kind": "COMPUTATION",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "method_learning"
+      ],
+      "input_contract": [
+        "costs",
+        "retention",
+        "dependency constraints"
+      ],
+      "output_contract": [
+        "allocation proposal"
+      ],
+      "dependency_refs": [
+        {
+          "method_id": "half-magnitude-filter",
+          "revision": "0.1.0",
+          "required": true
+        },
+        {
+          "method_id": "split-frame-bound",
+          "revision": "0.1.0",
+          "required": true
+        }
+      ],
+      "parent_method_refs": [],
+      "preconditions": [
+        "fixed costs and order-invariant results for two-filter formula"
+      ],
+      "algorithm_summary": "A first iff cA*(1-rB)<=cB*(1-rA); otherwise estimate conditional costs.",
+      "limitations": "No coverage sacrifice disguised as optimization.",
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "NOT_CERTIFIED_BY_REGISTRY",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-010-Three-Phase-Search-Pipeline-and-FIU-Interfaces.md",
+          "../specs/SPEC-014-Control-Plane-Settings-and-Method-Versioning.md",
+          "../extensions/EXT-007-Learning-Filtering-Methods-and-Computational-Responsibility-Allocation.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "pattern-discovery",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "learning",
+      "phase": "method_learning",
+      "responsibility": "Propose new patterns",
+      "method_kind": "COMPUTATION",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "method_learning"
+      ],
+      "input_contract": [
+        "unexplained windows",
+        "residual pool",
+        "exploration budget"
+      ],
+      "output_contract": [
+        "prototype proposals",
+        "lineage"
+      ],
+      "dependency_refs": [
+        {
+          "method_id": "multi-pattern-organization",
+          "revision": "0.1.0",
+          "required": true
+        }
+      ],
+      "parent_method_refs": [],
+      "preconditions": [
+        "development evidence separate from held-out data"
+      ],
+      "algorithm_summary": "Cluster compatible residuals; propose observed medoids; protect exploration.",
+      "limitations": "Synthetic coverage not market generalization.",
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "NOT_CERTIFIED_BY_REGISTRY",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-012-Multi-Pattern-Multi-Curve-and-Event-Interference.md",
+          "../specs/SPEC-014-Control-Plane-Settings-and-Method-Versioning.md",
+          "../extensions/EXT-008-From-Known-Pattern-Search-to-Endogenous-Pattern-Discovery.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "active-method-distillation",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "learning",
+      "phase": "method_learning",
+      "responsibility": "Reconstruct explicit methods from observable LLM outputs",
+      "method_kind": "COMPUTATION",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "method_learning"
+      ],
+      "input_contract": [
+        "controlled tasks",
+        "observable proposals",
+        "typed residuals"
+      ],
+      "output_contract": [
+        "method proposals",
+        "contracts"
+      ],
+      "dependency_refs": [],
+      "parent_method_refs": [],
+      "preconditions": [
+        "provenance and permission; independent validation"
+      ],
+      "algorithm_summary": "Compare behavioral outputs, formalize executable proposal and test counterexamples.",
+      "limitations": "Not internal mechanism identification; no actual LLM experiment claimed.",
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "NOT_CERTIFIED_BY_REGISTRY",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-014-Control-Plane-Settings-and-Method-Versioning.md",
+          "../extensions/EXT-009-LLM-Assisted-Market-Pattern-Engineering-and-Method-Distillation.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "method-qualification",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "learning",
+      "phase": "method_learning",
+      "responsibility": "Validate and govern method promotion",
+      "method_kind": "COMPUTATION",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "method_learning"
+      ],
+      "input_contract": [
+        "proposal",
+        "proof/tests",
+        "independent evidence"
+      ],
+      "output_contract": [
+        "qualification decision",
+        "lineage"
+      ],
+      "dependency_refs": [],
+      "parent_method_refs": [],
+      "preconditions": [
+        "separate proposal/execution/validation; frozen test"
+      ],
+      "algorithm_summary": "Check contracts, counterexamples, coverage, costs and independent validation; require authorized promotion.",
+      "limitations": "No automatic production activation.",
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "NOT_CERTIFIED_BY_REGISTRY",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-014-Control-Plane-Settings-and-Method-Versioning.md",
+          "../extensions/EXT-007-Learning-Filtering-Methods-and-Computational-Responsibility-Allocation.md",
+          "../extensions/EXT-009-LLM-Assisted-Market-Pattern-Engineering-and-Method-Distillation.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    },
+    {
+      "method_id": "collaborative-relay",
+      "revision": "0.1.0",
+      "interface_revision": "1.0.0",
+      "category": "learning",
+      "phase": "method_learning",
+      "responsibility": "Transfer research assets conditionally",
+      "method_kind": "COMPUTATION",
+      "status": "PROPOSED",
+      "supported_perspectives": [
+        "method_learning"
+      ],
+      "input_contract": [
+        "relay package",
+        "receiver contract",
+        "permissions"
+      ],
+      "output_contract": [
+        "adaptation proposal",
+        "deduplicated evidence"
+      ],
+      "dependency_refs": [
+        {
+          "method_id": "method-qualification",
+          "revision": "0.1.0",
+          "required": true
+        }
+      ],
+      "parent_method_refs": [],
+      "preconditions": [
+        "redistribution permission and provenance"
+      ],
+      "algorithm_summary": "Align interfaces, requalify inherited methods, preserve source evidence identity.",
+      "limitations": "Repeated inheritance not independent evidence.",
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "perspective_registry_bindings": null,
+      "implementation_digest": null,
+      "implementation_ref": null,
+      "validation_refs": [],
+      "qualification": {
+        "mathematical_status": "NOT_CERTIFIED_BY_REGISTRY",
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "failure_semantics": {
+        "invalid_contract": "INVALID_CONTRACT",
+        "missing_evidence": "UNRESOLVED",
+        "resource_exhaustion": "PARTIAL"
+      },
+      "provenance": {
+        "design_refs": [
+          "../specs/SPEC-014-Control-Plane-Settings-and-Method-Versioning.md",
+          "../extensions/EXT-010-Human-AI-Collaborative-Market-Research-and-Collective-Learning.md"
+        ],
+        "origin": "MCPMA-2027 design proposal"
+      },
+      "resource_estimate": null
+    }
+  ],
+  "proposed_contract_bindings": [
+    {
+      "pattern_contract_id": "PC-001",
+      "pattern_contract_revision": 1,
+      "status": "PROPOSED_NOT_BOUND",
+      "method_ids": [
+        "observation-qualification",
+        "vip-extraction",
+        "adjacent-delta",
+        "event-word-encoding",
+        "deterministic-merge",
+        "anchor-qualification",
+        "anchor-delta-frame",
+        "half-magnitude",
+        "half-magnitude-filter",
+        "fixed-correspondence",
+        "structural-scoring-tree",
+        "three-phase-fiu"
+      ],
+      "notes": "Dynamic filler disabled; dependency on plugin is conditional, bypass by identity projection. Alternative normalization and split-frame not active in PC-001."
+    }
+  ],
+  "validation_records": [],
+  "active_aliases": {},
+  "execution_records": []
+}

@@ -1,0 +1,854 @@
+{
+  "registry_id": "MCPMA-2027-PERSPECTIVE-REGISTRY",
+  "schema_version": "0.1.0",
+  "release_version": "0.1.0",
+  "language": "en",
+  "status": "DESIGN_PROPOSALS_ONLY",
+  "description": "Versioned computational perspectives, reference systems, responsibility boundaries and proposed variants. Not executable settings or production authorization.",
+  "id_policy": {
+    "key": [
+      "perspective_id",
+      "revision"
+    ],
+    "immutable_revisions": true,
+    "semantic_ids": "Match METHOD-REGISTRY supported_perspectives labels exactly",
+    "unknown_values": "null means unresolved or unassigned"
+  },
+  "perspective_count": 12,
+  "perspectives": [
+    {
+      "perspective_id": "preparation",
+      "revision": "0.1.0",
+      "name": "Preparation",
+      "status": "PROPOSED",
+      "responsibility": "Qualify observations and extract VIP events",
+      "reference_system": {
+        "x": "absolute observation time",
+        "y": "raw price"
+      },
+      "granularity": "sample / event",
+      "output_contract": "Qualified segments, immutable event CCC",
+      "preconditions": [
+        "Frozen compatible method and settings revisions",
+        "Evidence availability at task cutoff",
+        "Explicit units, support and provenance where applicable"
+      ],
+      "limitations": "No interpolation across gaps; strict interior extrema require right support",
+      "method_refs": [
+        {
+          "method_id": "observation-qualification",
+          "revision": "0.1.0"
+        },
+        {
+          "method_id": "vip-extraction",
+          "revision": "0.1.0"
+        }
+      ],
+      "settings_keys": [
+        "cliffs_enabled",
+        "minimum_local_prominence"
+      ],
+      "settings_schema_ref": null,
+      "qualification": {
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "parent_refs": [],
+      "validation_refs": [],
+      "design_refs": [
+        "../specs/SPEC-001-Market-Curve-Data-and-CCC-Schema.md",
+        "../specs/SPEC-014-Control-Plane-Settings-and-Method-Versioning.md"
+      ]
+    },
+    {
+      "perspective_id": "event_sequence_localization",
+      "revision": "0.1.0",
+      "name": "Event Language and Adjacent Delta",
+      "status": "PROPOSED",
+      "responsibility": "Locate candidate windows with high recall",
+      "reference_system": {
+        "x": "adjacent retained event time difference",
+        "y": "adjacent retained event price difference"
+      },
+      "granularity": "event / sequence",
+      "output_contract": "Effective P/V/C/F sequence, candidate windows, anchor hypotheses",
+      "preconditions": [
+        "Frozen compatible method and settings revisions",
+        "Evidence availability at task cutoff",
+        "Explicit units, support and provenance where applicable"
+      ],
+      "limitations": "Filler projection is reversible; recompute deltas; no final similarity claim",
+      "method_refs": [
+        {
+          "method_id": "adjacent-delta",
+          "revision": "0.1.0"
+        },
+        {
+          "method_id": "event-word-encoding",
+          "revision": "0.1.0"
+        },
+        {
+          "method_id": "dynamic-filler-qualification",
+          "revision": "0.1.0"
+        },
+        {
+          "method_id": "deterministic-merge",
+          "revision": "0.1.0"
+        }
+      ],
+      "settings_keys": [
+        "candidate_budget",
+        "filler_threshold",
+        "max_consecutive_fillers",
+        "max_total_fillers",
+        "overlap_policy"
+      ],
+      "settings_schema_ref": null,
+      "qualification": {
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "parent_refs": [],
+      "validation_refs": [],
+      "design_refs": [
+        "../specs/SPEC-005-Event-Sequence-Search-and-Merge-Engine.md",
+        "../specs/SPEC-014-Control-Plane-Settings-and-Method-Versioning.md"
+      ]
+    },
+    {
+      "perspective_id": "anchor_framing",
+      "revision": "0.1.0",
+      "name": "Triggering Anchor Framing",
+      "status": "PROPOSED",
+      "responsibility": "Qualify anchor and construct a common-reference frame",
+      "reference_system": {
+        "x": "time minus qualified anchor time",
+        "y": "price minus qualified anchor price"
+      },
+      "granularity": "frame / member",
+      "output_contract": "Anchor-relative coordinates and membership evidence",
+      "preconditions": [
+        "Frozen compatible method and settings revisions",
+        "Evidence availability at task cutoff",
+        "Explicit units, support and provenance where applicable"
+      ],
+      "limitations": "Anchor hypothesis is not qualified anchor; membership independent of search projection",
+      "method_refs": [
+        {
+          "method_id": "anchor-qualification",
+          "revision": "0.1.0"
+        },
+        {
+          "method_id": "anchor-delta-frame",
+          "revision": "0.1.0"
+        },
+        {
+          "method_id": "alternative-normalization",
+          "revision": "0.1.0"
+        }
+      ],
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "qualification": {
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "parent_refs": [],
+      "validation_refs": [],
+      "design_refs": [
+        "../specs/SPEC-007-Triggering-Anchor-and-VIP-Frame-Construction.md",
+        "../specs/SPEC-014-Control-Plane-Settings-and-Method-Versioning.md"
+      ]
+    },
+    {
+      "perspective_id": "geometric_filtering",
+      "revision": "0.1.0",
+      "name": "Geometric Filtering",
+      "status": "PROPOSED",
+      "responsibility": "Low-cost candidate exclusion or forwarding",
+      "reference_system": {
+        "x": "anchor-relative seconds",
+        "y": "signed half-magnitude and complementary bounds"
+      },
+      "granularity": "frame / block",
+      "output_contract": "Distance bounds and exclusion certificates",
+      "preconditions": [
+        "Frozen compatible method and settings revisions",
+        "Evidence availability at task cutoff",
+        "Explicit units, support and provenance where applicable"
+      ],
+      "limitations": "Reject only under certified downstream contract; equality retained; unknown forwarded",
+      "method_refs": [
+        {
+          "method_id": "half-magnitude",
+          "revision": "0.1.0"
+        },
+        {
+          "method_id": "half-magnitude-filter",
+          "revision": "0.1.0"
+        },
+        {
+          "method_id": "split-frame-bound",
+          "revision": "0.1.0"
+        }
+      ],
+      "settings_keys": [
+        "acceptance_threshold",
+        "geometry_scale",
+        "half_magnitude_tolerance"
+      ],
+      "settings_schema_ref": null,
+      "qualification": {
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "parent_refs": [],
+      "validation_refs": [],
+      "design_refs": [
+        "../specs/SPEC-008-Half-Magnitude-Filtering-Algorithm.md",
+        "../specs/SPEC-014-Control-Plane-Settings-and-Method-Versioning.md"
+      ]
+    },
+    {
+      "perspective_id": "structural_matching",
+      "revision": "0.1.0",
+      "name": "Structural Matching",
+      "status": "PROPOSED",
+      "responsibility": "Qualify correspondence and structural similarity",
+      "reference_system": {
+        "x": "anchor-relative seconds",
+        "y": "common-scale anchor delta residual"
+      },
+      "granularity": "member / scoring tree",
+      "output_contract": "Correspondence, scores, residuals, qualification",
+      "preconditions": [
+        "Frozen compatible method and settings revisions",
+        "Evidence availability at task cutoff",
+        "Explicit units, support and provenance where applicable"
+      ],
+      "limitations": "Fixed aligned baseline; bounded alignment optional; context separate",
+      "method_refs": [
+        {
+          "method_id": "fixed-correspondence",
+          "revision": "0.1.0"
+        },
+        {
+          "method_id": "bounded-alignment",
+          "revision": "0.1.0"
+        },
+        {
+          "method_id": "structural-scoring-tree",
+          "revision": "0.1.0"
+        }
+      ],
+      "settings_keys": [
+        "acceptance_threshold",
+        "geometry_scale",
+        "weights"
+      ],
+      "settings_schema_ref": null,
+      "qualification": {
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "parent_refs": [],
+      "validation_refs": [],
+      "design_refs": [
+        "../specs/SPEC-009-VIP-Correspondence-and-Scoring-Tree-Algorithm.md",
+        "../specs/SPEC-014-Control-Plane-Settings-and-Method-Versioning.md"
+      ]
+    },
+    {
+      "perspective_id": "market_evaluation",
+      "revision": "0.1.0",
+      "name": "Market Impact and Effectiveness",
+      "status": "PROPOSED",
+      "responsibility": "Measure outcomes and independently validate effectiveness",
+      "reference_system": {
+        "x": "decision / entry / horizon trading bars",
+        "y": "entry-relative returns"
+      },
+      "granularity": "occurrence / cohort",
+      "output_contract": "Impact metrics and independent validation records",
+      "preconditions": [
+        "Frozen compatible method and settings revisions",
+        "Evidence availability at task cutoff",
+        "Explicit units, support and provenance where applicable"
+      ],
+      "limitations": "No lookahead; no inference of prediction from shape; missing outcome not zero",
+      "method_refs": [
+        {
+          "method_id": "market-impact",
+          "revision": "0.1.0"
+        },
+        {
+          "method_id": "effectiveness-validation",
+          "revision": "0.1.0"
+        }
+      ],
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "qualification": {
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "parent_refs": [],
+      "validation_refs": [],
+      "design_refs": [
+        "../specs/SPEC-011-Market-Impact-and-Effectiveness-Evaluation.md",
+        "../specs/SPEC-014-Control-Plane-Settings-and-Method-Versioning.md"
+      ]
+    },
+    {
+      "perspective_id": "pipeline",
+      "revision": "0.1.0",
+      "name": "Pipeline Responsibility",
+      "status": "PROPOSED",
+      "responsibility": "Compose phase-specific FIUs",
+      "reference_system": {
+        "x": "phase availability and execution order",
+        "y": "typed references inherited from child contracts"
+      },
+      "granularity": "FIU / task",
+      "output_contract": "Coverage ledger and qualified occurrences",
+      "preconditions": [
+        "Frozen compatible method and settings revisions",
+        "Evidence availability at task cutoff",
+        "Explicit units, support and provenance where applicable"
+      ],
+      "limitations": "No silent loss of unresolved candidates; freeze execution contract",
+      "method_refs": [
+        {
+          "method_id": "three-phase-fiu",
+          "revision": "0.1.0"
+        }
+      ],
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "qualification": {
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "parent_refs": [],
+      "validation_refs": [],
+      "design_refs": [
+        "../specs/SPEC-010-Three-Phase-Search-Pipeline-and-FIU-Interfaces.md",
+        "../specs/SPEC-014-Control-Plane-Settings-and-Method-Versioning.md"
+      ]
+    },
+    {
+      "perspective_id": "organization",
+      "revision": "0.1.0",
+      "name": "Multi-Pattern Organization",
+      "status": "PROPOSED",
+      "responsibility": "Organize and reuse pairwise evidence",
+      "reference_system": {
+        "x": "revision and observation support",
+        "y": "compatible child CCC only"
+      },
+      "granularity": "pair / family / tree",
+      "output_contract": "Sparse relation, differential trees, dependency records",
+      "preconditions": [
+        "Frozen compatible method and settings revisions",
+        "Evidence availability at task cutoff",
+        "Explicit units, support and provenance where applicable"
+      ],
+      "limitations": "No double counting; invalidate stale summaries",
+      "method_refs": [
+        {
+          "method_id": "multi-pattern-organization",
+          "revision": "0.1.0"
+        },
+        {
+          "method_id": "dual-differential-trees",
+          "revision": "0.1.0"
+        },
+        {
+          "method_id": "dependency-aware-reuse",
+          "revision": "0.1.0"
+        }
+      ],
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "qualification": {
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "parent_refs": [],
+      "validation_refs": [],
+      "design_refs": [
+        "../specs/SPEC-012-Multi-Pattern-Multi-Curve-and-Event-Interference.md",
+        "../specs/SPEC-014-Control-Plane-Settings-and-Method-Versioning.md"
+      ]
+    },
+    {
+      "perspective_id": "group_filtering",
+      "revision": "0.1.0",
+      "name": "Mountain-Echo Group Filtering",
+      "status": "PROPOSED",
+      "responsibility": "Exclude or refine Cartesian pair regions",
+      "reference_system": {
+        "x": "compatible support intervals",
+        "y": "certified signed H intervals"
+      },
+      "granularity": "group / tree region",
+      "output_contract": "Echo, certificate, frontier",
+      "preconditions": [
+        "Frozen compatible method and settings revisions",
+        "Evidence availability at task cutoff",
+        "Explicit units, support and provenance where applicable"
+      ],
+      "limitations": "Unknown bounds cannot exclude; full region coverage required",
+      "method_refs": [
+        {
+          "method_id": "mountain-echo",
+          "revision": "0.1.0"
+        }
+      ],
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "qualification": {
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "parent_refs": [],
+      "validation_refs": [],
+      "design_refs": [
+        "../specs/SPEC-013-Dual-Differential-Tree-and-Mountain-Echo-Interfaces.md",
+        "../specs/SPEC-014-Control-Plane-Settings-and-Method-Versioning.md"
+      ]
+    },
+    {
+      "perspective_id": "residual_routing",
+      "revision": "0.1.0",
+      "name": "Residual and Missing VIP Routing",
+      "status": "PROPOSED",
+      "responsibility": "Localize missing evidence and route bounded calls",
+      "reference_system": {
+        "x": "localized evidence interval",
+        "y": "original reference or explicitly transformed reference"
+      },
+      "granularity": "member / local task",
+      "output_contract": "Typed residuals, call records, requalification",
+      "preconditions": [
+        "Frozen compatible method and settings revisions",
+        "Evidence availability at task cutoff",
+        "Explicit units, support and provenance where applicable"
+      ],
+      "limitations": "Missing evidence is not evidence of absence; bounded retries",
+      "method_refs": [
+        {
+          "method_id": "missing-vip-routing",
+          "revision": "0.1.0"
+        }
+      ],
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "qualification": {
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "parent_refs": [],
+      "validation_refs": [],
+      "design_refs": [
+        "../specs/SPEC-010-Three-Phase-Search-Pipeline-and-FIU-Interfaces.md",
+        "../specs/SPEC-014-Control-Plane-Settings-and-Method-Versioning.md"
+      ]
+    },
+    {
+      "perspective_id": "method_learning",
+      "revision": "0.1.0",
+      "name": "Growing Method Intelligence",
+      "status": "PROPOSED",
+      "responsibility": "Generate and independently qualify methods and patterns",
+      "reference_system": {
+        "x": "development / validation / test partitions",
+        "y": "method-specific declared metric"
+      },
+      "granularity": "method / family / FIU",
+      "output_contract": "Proposals, lineage, qualification evidence",
+      "preconditions": [
+        "Frozen compatible method and settings revisions",
+        "Evidence availability at task cutoff",
+        "Explicit units, support and provenance where applicable"
+      ],
+      "limitations": "No automatic promotion; independent validation and protected exploration",
+      "method_refs": [
+        {
+          "method_id": "conditional-branching",
+          "revision": "0.1.0"
+        },
+        {
+          "method_id": "filter-ordering",
+          "revision": "0.1.0"
+        },
+        {
+          "method_id": "pattern-discovery",
+          "revision": "0.1.0"
+        },
+        {
+          "method_id": "active-method-distillation",
+          "revision": "0.1.0"
+        },
+        {
+          "method_id": "method-qualification",
+          "revision": "0.1.0"
+        },
+        {
+          "method_id": "collaborative-relay",
+          "revision": "0.1.0"
+        }
+      ],
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "qualification": {
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "parent_refs": [],
+      "validation_refs": [],
+      "design_refs": [
+        "../specs/SPEC-014-Control-Plane-Settings-and-Method-Versioning.md"
+      ]
+    },
+    {
+      "perspective_id": "market_context",
+      "revision": "0.1.0",
+      "name": "Market Context and Event Interference",
+      "status": "PROPOSED",
+      "responsibility": "Represent point-in-time context separately from morphology",
+      "reference_system": {
+        "x": "event availability relative to decision",
+        "y": "not applicable unless explicitly declared"
+      },
+      "granularity": "event / cohort",
+      "output_contract": "N/E/U context and conditional branch hypotheses",
+      "preconditions": [
+        "Frozen compatible method and settings revisions",
+        "Evidence availability at task cutoff",
+        "Explicit units, support and provenance where applicable"
+      ],
+      "limitations": "Unknown is not absence; association is not causation",
+      "method_refs": [],
+      "settings_keys": [],
+      "settings_schema_ref": null,
+      "qualification": {
+        "independent_validation": "NOT_PERFORMED",
+        "production_activation_allowed": false
+      },
+      "parent_refs": [],
+      "validation_refs": [],
+      "design_refs": [
+        "../specs/SPEC-012-Multi-Pattern-Multi-Curve-and-Event-Interference.md",
+        "../specs/SPEC-014-Control-Plane-Settings-and-Method-Versioning.md"
+      ]
+    }
+  ],
+  "variant_count": 11,
+  "variants": [
+    {
+      "variant_id": "strict-pv",
+      "revision": "0.1.0",
+      "parent_perspective_ref": {
+        "perspective_id": "event_sequence_localization",
+        "revision": "0.1.0"
+      },
+      "status": "PROPOSED",
+      "illustrative_settings": {
+        "minimum_local_prominence": 1,
+        "cliffs_enabled": false,
+        "endpoint_policy": "UNCONFIRMED",
+        "dynamic_filler_enabled": false
+      },
+      "limitations": "Canonical fixture only",
+      "validation_refs": []
+    },
+    {
+      "variant_id": "dynamic-filler",
+      "revision": "0.1.0",
+      "parent_perspective_ref": {
+        "perspective_id": "event_sequence_localization",
+        "revision": "0.1.0"
+      },
+      "status": "PROPOSED",
+      "illustrative_settings": {
+        "filler_threshold": 1,
+        "max_consecutive_fillers": 2,
+        "max_total_fillers": 4,
+        "max_skipped_span_seconds": 120,
+        "max_connecting_path_variation": 10
+      },
+      "limitations": "Illustrative settings; protect anchor and enforce joint budgets",
+      "validation_refs": []
+    },
+    {
+      "variant_id": "raw-anchor",
+      "revision": "0.1.0",
+      "parent_perspective_ref": {
+        "perspective_id": "anchor_framing",
+        "revision": "0.1.0"
+      },
+      "status": "PROPOSED",
+      "illustrative_settings": {
+        "membership": "MANUALLY_DESIGNATED_ALL_SIX_MEMBERS",
+        "anchor_included": true,
+        "weighting": "EQUAL",
+        "normalization": "NONE"
+      },
+      "limitations": "Canonical fixture only",
+      "validation_refs": []
+    },
+    {
+      "variant_id": "relative-anchor",
+      "revision": "0.1.0",
+      "parent_perspective_ref": {
+        "perspective_id": "anchor_framing",
+        "revision": "0.1.0"
+      },
+      "status": "PROPOSED",
+      "illustrative_settings": {
+        "normalization": "DIVIDE_BY_POSITIVE_ANCHOR_PRICE"
+      },
+      "limitations": "Positive anchor required; separate score contract",
+      "validation_refs": []
+    },
+    {
+      "variant_id": "log-anchor",
+      "revision": "0.1.0",
+      "parent_perspective_ref": {
+        "perspective_id": "anchor_framing",
+        "revision": "0.1.0"
+      },
+      "status": "PROPOSED",
+      "illustrative_settings": {
+        "normalization": "LOG_PRICE_RATIO"
+      },
+      "limitations": "Positive prices required; separate score contract",
+      "validation_refs": []
+    },
+    {
+      "variant_id": "volatility-anchor",
+      "revision": "0.1.0",
+      "parent_perspective_ref": {
+        "perspective_id": "anchor_framing",
+        "revision": "0.1.0"
+      },
+      "status": "PROPOSED",
+      "illustrative_settings": {
+        "normalization": "COMMON_QUALIFIED_VOLATILITY_SCALE"
+      },
+      "limitations": "Positive point-in-time scale required; no future evidence",
+      "validation_refs": []
+    },
+    {
+      "variant_id": "range-anchor",
+      "revision": "0.1.0",
+      "parent_perspective_ref": {
+        "perspective_id": "anchor_framing",
+        "revision": "0.1.0"
+      },
+      "status": "PROPOSED",
+      "illustrative_settings": {
+        "normalization": "DECLARED_POSITIVE_RANGE_SCALE"
+      },
+      "limitations": "Explicit scale scope; no automatic equivalence to raw geometry",
+      "validation_refs": []
+    },
+    {
+      "variant_id": "split-frame",
+      "revision": "0.1.0",
+      "parent_perspective_ref": {
+        "perspective_id": "geometric_filtering",
+        "revision": "0.1.0"
+      },
+      "status": "PROPOSED",
+      "illustrative_settings": {
+        "partition": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3,
+            4,
+            5
+          ]
+        ]
+      },
+      "limitations": "Fixed correspondence and equal weights; certified lower bound only",
+      "validation_refs": []
+    },
+    {
+      "variant_id": "aligned-l1",
+      "revision": "0.1.0",
+      "parent_perspective_ref": {
+        "perspective_id": "structural_matching",
+        "revision": "0.1.0"
+      },
+      "status": "PROPOSED",
+      "illustrative_settings": {
+        "correspondence": "FIXED_ONE_TO_ONE",
+        "geometry_scale": 2,
+        "weights": {
+          "event": 0.2,
+          "geometry": 0.6,
+          "temporal": 0.2
+        },
+        "acceptance_threshold": 0.85
+      },
+      "limitations": "Canonical fixture only",
+      "validation_refs": []
+    },
+    {
+      "variant_id": "near-aligned-l2",
+      "revision": "0.1.0",
+      "parent_perspective_ref": {
+        "perspective_id": "structural_matching",
+        "revision": "0.1.0"
+      },
+      "status": "PROPOSED",
+      "illustrative_settings": {
+        "correspondence": "BOUNDED_ALIGNMENT",
+        "gap_budget": null
+      },
+      "limitations": "Budget must be resolved before execution; not active",
+      "validation_refs": []
+    },
+    {
+      "variant_id": "general-unaligned-l3",
+      "revision": "0.1.0",
+      "parent_perspective_ref": {
+        "perspective_id": "structural_matching",
+        "revision": "0.1.0"
+      },
+      "status": "PROPOSED",
+      "illustrative_settings": {
+        "correspondence": "PARTIAL_MULTI_HYPOTHESIS"
+      },
+      "limitations": "Future research; no implementation claimed",
+      "validation_refs": []
+    }
+  ],
+  "cross_perspective_policy": {
+    "relation_types": [
+      "SAME_SUPPORT",
+      "SUMMARIZES",
+      "OVERLAPS",
+      "UNMATCHED",
+      "UNRESOLVED"
+    ],
+    "rules": [
+      "Preserve source evidence IDs, support, availability and revision.",
+      "A projection is not deletion or automatic equivalence.",
+      "Do not reuse a certificate across changed contracts without proof.",
+      "Coarse search cannot suppress fine search without qualified coverage.",
+      "Adjacent deltas telescope only over compatible connected support; anchor changes require explicit transform.",
+      "Unknown or incomplete evidence remains unresolved."
+    ],
+    "transfer_record_template": {
+      "source_ref": null,
+      "destination_ref": null,
+      "relation_type": "UNRESOLVED",
+      "evidence_refs": [],
+      "transform_method_ref": null,
+      "coverage_certificate_ref": null,
+      "availability_cutoff": null
+    }
+  },
+  "organization_views": [
+    {
+      "view_id": "pattern-centric",
+      "source": "shared sparse pattern-occurrence comparison relation",
+      "aggregation": "explicit denominator, deduplicate pair keys",
+      "status": "PROPOSED"
+    },
+    {
+      "view_id": "curve-centric",
+      "source": "shared sparse pattern-occurrence comparison relation",
+      "aggregation": "explicit denominator, deduplicate pair keys",
+      "status": "PROPOSED"
+    },
+    {
+      "view_id": "occurrence-centric",
+      "source": "shared sparse pattern-occurrence comparison relation",
+      "aggregation": "explicit denominator, deduplicate pair keys",
+      "status": "PROPOSED"
+    },
+    {
+      "view_id": "event-centric",
+      "source": "shared sparse pattern-occurrence comparison relation",
+      "aggregation": "explicit denominator, deduplicate pair keys",
+      "status": "PROPOSED"
+    },
+    {
+      "view_id": "method-centric",
+      "source": "shared sparse pattern-occurrence comparison relation",
+      "aggregation": "explicit denominator, deduplicate pair keys",
+      "status": "PROPOSED"
+    }
+  ],
+  "proposed_contract_bindings": [
+    {
+      "contract_id": "PC-001",
+      "contract_revision": 1,
+      "status": "PROPOSED",
+      "perspective_ids": [
+        "preparation",
+        "event_sequence_localization",
+        "anchor_framing",
+        "geometric_filtering",
+        "structural_matching",
+        "pipeline"
+      ],
+      "variant_ids": [
+        "strict-pv",
+        "raw-anchor",
+        "aligned-l1"
+      ],
+      "half_magnitude_tolerance": 2,
+      "exclusion_rule": "distance > tolerance AND certified score upper bound < acceptance threshold",
+      "source": "PATTERN-REGISTRY.json",
+      "note": "Does not mutate source registry."
+    }
+  ],
+  "lifecycle": [
+    "PROPOSED",
+    "DEVELOPMENT_QUALIFIED",
+    "INDEPENDENTLY_VALIDATED",
+    "ACTIVE",
+    "RETIRED"
+  ],
+  "promotion_policy": {
+    "auto_promote": false,
+    "required": [
+      "Resolved settings and method bindings",
+      "Explicit responsibility and coverage contract",
+      "Development tests",
+      "Independent validation",
+      "Authorized promotion"
+    ],
+    "revision_changes": "Create new immutable revision; invalidate dependent certificates as needed."
+  },
+  "selection_policy": {
+    "modes": [
+      "FIXED",
+      "PARALLEL",
+      "PROGRESSIVE",
+      "CONDITIONAL"
+    ],
+    "default": "FIXED",
+    "learning_status": "PROPOSED",
+    "objective": "Minimize measured end-to-end cost subject to qualified coverage and accuracy constraints",
+    "feedback": "New bounded task and version; never mutate in-flight contract"
+  },
+  "validation_records": [],
+  "active_aliases": {},
+  "companion_registries": [
+    "PATTERN-REGISTRY.json",
+    "METHOD-REGISTRY.json",
+    "CONTROL-PLANE-DEFAULTS.json",
+    "CANONICAL-EXAMPLE-DATA.json",
+    "METRIC-REGISTRY.json"
+  ]
+}
