@@ -279,12 +279,14 @@ P0 blocks release of the affected figure. P1 is a recommended improvement; any f
 - **Review (6):** Fig-001, Fig-002, Fig-004, Fig-005, Fig-007, Fig-008.
 
 Fig-003 and Fig-006 are additional provisional P1 review assignments based on their generation descriptions. Fig-010, Fig-011 and Fig-012 are classified P0 here because their reported errors affect the computational contract or evidence interpretation. Fig-004 requires variant selection and verification.
+
 ## 4. Shared mathematical and evidence contracts
 - H = y_a − mean(y_i), with explicit frame membership and anchor inclusion. H is signed. For a fixed compatible aligned frame, |H_T−H_C| ≤ MAE.
 - For fixed normalized nonnegative weights and geometric score max(0,1−MAE/sY), U_Q = 1−wG+wG max(0,1−d_min/sY). The canonical two-gate exclusion requires d_min > tau and U_Q < theta; equality is retained. Unknown or incompatible evidence cannot certify exclusion.
 - The canonical scoring example uses sY=2, wG=.6, theta=.85, tau=2. The collision is retained by H and rejected by fine matching.
 - Label synthetic fixtures, mathematical identities, conditional bounds, proposed methods and measured evidence separately. No real-market performance or production deployment is established by these figures.
 - Use P/V/C/F consistently. Distinguish structural MAE (mean absolute error) from market MAE (maximum adverse excursion).
+
 ## 5. Integration and release checklist
 - [ ] Resolve P0 corrections and review P1 items; inspect all figures against their primary specifications.
 - [ ] Verify numerical labels, axes, event types, arrow direction, thresholds, and evidence status.
@@ -294,5 +296,7 @@ Fig-003 and Fig-006 are additional provisional P1 review assignments based on th
 - [ ] Verify every relative link after placing assets in the actual repository directories.
 - [ ] Rebuild ResearchGate overview only after figure corrections and verify its rendered pages.
 - [ ] Record review decisions and changes in CHANGELOG.md.
+
 ## 6. Evidence status and maintenance
 This index is a release preparation artifact. The figure filenames are planned canonical destinations; generated drafts may have different filenames. No renaming, compression, image replacement or final visual verification is performed by this document. Future relay figures should receive stable identifiers and explicit source contracts, rather than silently changing the meaning of existing figures.
+
