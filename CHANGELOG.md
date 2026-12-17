@@ -22,7 +22,7 @@ This document records changes to the research architecture, computational contra
 ## [0.1.0] — Initial research baseline
 
 **Releaase date:** 2026-12-16
-**DOI:** to be added when available.
+**DOI:** 10.5281/zenodo.25311768
 
 ### Added — Research scope and architecture
 

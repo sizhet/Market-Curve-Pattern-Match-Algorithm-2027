@@ -9,6 +9,7 @@ type: software
 version: "0.1.0"
 license: Apache-2.0
 date-released: '2026-12-16'
+doi: 10.5281/zenodo.25311768
 authors:
   - family-names: Tan
     given-names: Sizhe

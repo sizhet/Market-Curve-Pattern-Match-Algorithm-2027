@@ -222,6 +222,8 @@ Use the release-specific metadata in [CITATION.cff](CITATION.cff) and the archiv
 
 The repository is intended for research and engineering education, not personalized investment advice. Market data rights, point-in-time integrity, transaction costs and independent evaluation remain the responsibility of any implementation or empirical study.
 
+DOI: 10.5281/zenodo.25311768
+
 ---
 
 ## DBM-SI Series Navigation
