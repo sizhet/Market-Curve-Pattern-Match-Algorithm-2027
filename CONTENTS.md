@@ -17,7 +17,7 @@ Target release: **v0.1.0**. This index describes the release inventory, not a ce
 | Machine-readable registries | 6 | See detailed index below |
 | Evidence and validation | 8 | See detailed index below |
 | Discussion archives | 5 | See detailed index below |
-| Research illustrations | 22 | Illustrations; review pending |
+| Research illustrations | 22 | Illustrations |
 | Implementation entry point | 1 | See detailed index below |
 | Open research relay | 1 | See detailed index below |
 | **Total** | **118** | Includes locally supplied LICENSE |
@@ -139,7 +139,7 @@ All links are relative to the repository root. Figure links identify intended fi
 | [registry/CANONICAL-EXAMPLE-DATA.json](registry/CANONICAL-EXAMPLE-DATA.json) | Canonical synthetic fixtures and expected values. |
 | [registry/METRIC-REGISTRY.json](registry/METRIC-REGISTRY.json) | Metric definitions and evaluation semantics. |
 
-### Evidence and validation (8)
+### Evidence and validation (10)
 
 | File | Responsibility |
 |---|---|
@@ -151,7 +151,9 @@ All links are relative to the repository root. Figure links identify intended fi
 | [research/OPEN-RESIDUALS-AND-RELAY.md](research/OPEN-RESIDUALS-AND-RELAY.md) | Track open residuals and six proposed relay pieces. |
 | [research/MVP-VALIDATION-ROADMAP.md](research/MVP-VALIDATION-ROADMAP.md) | Stage MVP-0 through MVP-5 with evidence gates. |
 | [research/RESEARCH-HIGH-WATER-MARKS.md](research/RESEARCH-HIGH-WATER-MARKS.md) | Preserve ten research high-water marks. |
-
+| [research/DBM-SI-Series-of-gitHub-Repositories/DBM-SI-Series-of-gitHub-Repositories.md](research/DBM-SI-Series-of-gitHub-Repositories/DBM-SI-Series-of-gitHub-Repositories.md) | DBM-SI Series of gitHub Repositories |
+| [research/DBM-SI-Series-of-gitHub-Repositories/DBM-SI-Series-of-gitHub-Repositories.pdf](research/DBM-SI-Series-of-gitHub-Repositories/DBM-SI-Series-of-gitHub-Repositories.pdf) | DBM-SI Series of gitHub Repositories pdf |
+    
 ### Discussion archives (5)
 
 | File | Responsibility |

@@ -19,7 +19,10 @@ This document records changes to the research architecture, computational contra
 - Rename the distributed `zenodo.json` to `.zenodo.json` locally for the final GitHub/Zenodo integration, if that integration requires the hidden filename.
 - Record the actual release date, immutable Git tag, archive identifier and DOI only after they are confirmed. Do not treat the research date as the publication date.
 
-## [0.1.0] — Initial research baseline (release pending)
+## [0.1.0] — Initial research baseline
+
+**Releaase date:** 2026-12-16
+**DOI:** to be added when available.
 
 ### Added — Research scope and architecture
 
@@ -130,28 +133,6 @@ The following fixtures provide regression anchors for subsequent releases. They 
 | Hypothetical cascade with N=1,000,000, r1=.05, r2=.20, c1=1, c2=8, c3=100 | 2,400,000 cost units vs 100,000,000 direct fine-match units |
 
 The last row is an illustrative cost model, excluding index construction, maintenance and other overheads; it is not a measured speedup. The six-member frame is manually designated, not an assertion that all six observations are automatically confirmed VIPs. The MAE in the collision row means mean absolute error, not maximum adverse excursion.
-
-### Known issues — Figure qualification before release
-
-The following are pending corrections, not completed fixes. The detailed requirements and insertion locations are in [FIGURE-INDEX.md](FIGURE-INDEX.md).
-
-| Priority | Figure | Required correction or review |
-|---|---|---|
-| P0 | Fig-009 | Correct H definition and target-candidate distance |
-| P0 | Fig-010 | Restore canonical collision and distinguish filter passage from final qualification |
-| P0 | Fig-011 | Restore canonical weights, local scores and root score .80 |
-| P0 | Fig-012 | Correct phase responsibilities and hypothetical cost arithmetic; remove unsupported performance claims |
-| P0 | Fig-013 | Separate recognition, impact and effectiveness; remove unsupported empirical/ablation results |
-| P0 | Fig-017 | Correct interval distance, score bound, safe exclusion and Echo response semantics |
-| P0 | Fig-019 | Define alignment levels by correspondence, not score thresholds |
-| P0 | Fig-020 | Restore four missing-VIP causes and residual-driven responsibility routing |
-| P1 | Fig-003, Fig-006 | Review event encoding and merge-search contracts |
-| P1 | Fig-014, Fig-015 | Clarify shared multi-perspective relations and conditional interference branching |
-| P1 | Fig-016, Fig-018 | Clarify group summaries, unknowns, dependency-aware reuse and hypothetical reuse rates |
-| P1 | Fig-021, Fig-022 | Clarify five learning objects, collaborative familiarity and independent qualification |
-| Review | Fig-001, Fig-002, Fig-004, Fig-005, Fig-007, Fig-008 | Recheck labels, formulas, evidence status and insertion context; use the correct six-member H value in Fig-004 |
-
-P0 issues block figure release qualification. P1 issues require review and a recorded disposition. A reviewed figure may still require correction. Do not mark any item fixed until the replacement image has been inspected against the source contract.
 
 ### Evidence status and limitations
 

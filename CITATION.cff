@@ -12,7 +12,7 @@ date-released: '2026-12-16'
 authors:
   - family-names: Tan
     given-names: Sizhe
-repository-code: "https://github.com/sizhet/Market-Curve-Pattern-Matching-Algorithm-2027"
+repository-code: "https://github.com/sizhet/Market-Curve-Pattern-Match-Algorithm-2027"
 abstract: >-
   MCPMA-2027 proposes a multi-perspective architecture for market curve
   pattern localization, anchor-based framing, structural matching, and growing

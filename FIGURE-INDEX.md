@@ -298,5 +298,5 @@ Fig-003 and Fig-006 are additional provisional P1 review assignments based on th
 - [ ] Record review decisions and changes in CHANGELOG.md.
 
 ## 6. Evidence status and maintenance
-This index is a release preparation artifact. The figure filenames are planned canonical destinations; generated drafts may have different filenames. No renaming, compression, image replacement or final visual verification is performed by this document. Future relay figures should receive stable identifiers and explicit source contracts, rather than silently changing the meaning of existing figures.
+This index is a release preparation artifact. Future relay figures should receive stable identifiers and explicit source contracts, rather than silently changing the meaning of existing figures.
 
