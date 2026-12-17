@@ -1,4 +1,4 @@
-Market Curve Pattern Matching Algorithm 2027 (MCPMA-2027)
+Market Curve Pattern Matching Algorithm 2027 (MCPMA-2027) -
 
 Multi-Perspective Localization, Anchor-Based Framing, Structural Matching, and Growing Market Intelligence
 
@@ -27,3 +27,7 @@ The broader research outlook includes Principle Learning and Growing Market Inte
 This version presents a research architecture, mathematical relationships, synthetic examples and engineering validation plans. Comparative performance, academic novelty and empirical market effectiveness remain to be established. Independent replication, counterexamples, alternative methods and qualified research inheritance are welcomed.
 
 Keywords: Market Curve Pattern Matching; Structural Intelligence; Market Informetrics; Time Series Pattern Matching; VIP Event Language; Dynamic Filler Qualification; Reference Decoupling; Progressive Reference Formation; Anchor-Based Framing; Half-Magnitude; Structural Scoring Trees; Differential Trees; Mountain-Echo Search; Method Learning; Growing Market Intelligence; Collective Learning.
+
+Repository: https://github.com/sizhet/Market-Curve-Pattern-Match-Algorithm-2027
+
+DOI: 10.5281/zenodo.25311768
